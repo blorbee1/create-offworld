@@ -15,8 +15,8 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import org.slf4j.Logger;
 
-@Mod(CreateOffworld.MOD_ID)
-public class CreateOffworld {
+@Mod(Offworld.MOD_ID)
+public class Offworld {
     public static final String MOD_ID = "offworld";
     public static final Logger LOGGER = LogUtils.getLogger();
     public static final CreateRegistrate REGISTRATE = CreateRegistrate.create(MOD_ID)
@@ -25,7 +25,7 @@ public class CreateOffworld {
             new ItemDescription.Modifier(item, FontHelper.Palette.STANDARD_CREATE)
                 .andThen(TooltipModifier.mapNull(KineticStats.create(item))));
 
-    public CreateOffworld(IEventBus modEventBus, ModContainer modContainer) {
+    public Offworld(IEventBus modEventBus, ModContainer modContainer) {
         REGISTRATE.registerEventListeners(modEventBus);
         modEventBus.addListener(EventPriority.HIGHEST, CODatagen::gatherData);
 

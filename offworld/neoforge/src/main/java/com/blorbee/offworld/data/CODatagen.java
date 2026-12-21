@@ -1,16 +1,16 @@
 package com.blorbee.offworld.data;
 
-import com.blorbee.offworld.CreateOffworld;
+import com.blorbee.offworld.Offworld;
 import com.google.gson.JsonObject;
 import com.simibubi.create.foundation.utility.FilesHelper;
 import com.tterrag.registrate.providers.ProviderType;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
-import static com.blorbee.offworld.CreateOffworld.REGISTRATE;
+import static com.blorbee.offworld.Offworld.REGISTRATE;
 
 public class CODatagen {
     public static void gatherData(GatherDataEvent event) {
-        if (!event.getMods().contains(CreateOffworld.MOD_ID))
+        if (!event.getMods().contains(Offworld.MOD_ID))
             return;
 
         REGISTRATE.addDataGenerator(ProviderType.LANG, provider -> {

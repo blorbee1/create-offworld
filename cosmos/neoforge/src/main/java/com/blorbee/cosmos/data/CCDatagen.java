@@ -1,16 +1,16 @@
 package com.blorbee.cosmos.data;
 
-import com.blorbee.cosmos.CreateCosmos;
+import com.blorbee.cosmos.Cosmos;
 import com.google.gson.JsonObject;
 import com.simibubi.create.foundation.utility.FilesHelper;
 import com.tterrag.registrate.providers.ProviderType;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
-import static com.blorbee.cosmos.CreateCosmos.REGISTRATE;
+import static com.blorbee.cosmos.Cosmos.REGISTRATE;
 
 public class CCDatagen {
     public static void gatherData(GatherDataEvent event) {
-        if (!event.getMods().contains(CreateCosmos.MOD_ID))
+        if (!event.getMods().contains(Cosmos.MOD_ID))
             return;
 
         REGISTRATE.addDataGenerator(ProviderType.LANG, provider -> {

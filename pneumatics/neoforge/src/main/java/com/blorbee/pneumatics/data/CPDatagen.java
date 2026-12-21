@@ -1,16 +1,16 @@
 package com.blorbee.pneumatics.data;
 
-import com.blorbee.pneumatics.CreatePneumatics;
+import com.blorbee.pneumatics.Pneumatics;
 import com.google.gson.JsonObject;
 import com.simibubi.create.foundation.utility.FilesHelper;
 import com.tterrag.registrate.providers.ProviderType;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
-import static com.blorbee.pneumatics.CreatePneumatics.REGISTRATE;
+import static com.blorbee.pneumatics.Pneumatics.REGISTRATE;
 
 public class CPDatagen {
     public static void gatherData(GatherDataEvent event) {
-        if (!event.getMods().contains(CreatePneumatics.MOD_ID))
+        if (!event.getMods().contains(Pneumatics.MOD_ID))
             return;
 
         REGISTRATE.addDataGenerator(ProviderType.LANG, provider -> {
