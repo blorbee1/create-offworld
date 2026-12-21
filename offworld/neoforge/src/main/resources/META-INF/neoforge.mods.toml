@@ -1,0 +1,65 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+
+[[mods]]
+modId="offworld"
+version="${mod_version}"
+displayName="Create Offworld"
+authors="blorbee"
+
+[[dependencies.offworld]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.offworld]]
+    modId="neoforge"
+    type="required"
+    versionRange="${neo_version_range}"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.offworld]]
+    modId="create"
+    type="required"
+    versionRange="${create_version_range}"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.offworld]]
+    modId="pneumatics"
+    type="required"
+    versionRange="${pneumatics_version_range}"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.offworld]]
+    modId="sable"
+    type="required"
+    versionRange="${sable_version_range}"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.offworld]]
+    modId="simulated"
+    type="required"
+    versionRange="${aeronautics_version_range}"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.offworld]]
+    modId="aeronautics"
+    type="required"
+    versionRange="${aeronautics_version_range}"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.offworld]]
+    modId="offroad"
+    type="required"
+    versionRange="${aeronautics_version_range}"
+    ordering="AFTER"
+    side="BOTH"

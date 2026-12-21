@@ -1,0 +1,17 @@
+configurations { aeronauticsBundle }
+
+def aero = "maven.modrinth:create-aeronautics:${aeronautics_version}+mc${minecraft_version}"
+def extract = tasks.register('extractAeronautics', Sync) {
+    from({ configurations.aeronauticsBundle.collect { zipTree(it) } })
+    include 'META-INF/jarjar/*.jar'
+    into layout.buildDirectory.dir('aero')
+}
+neoForge.ideSyncTask extract
+
+dependencies {
+    implementation("dev.ryanhcode.sable:sable-neoforge-${minecraft_version}:${sable_version}") { transitive = false }
+
+    aeronauticsBundle aero
+    compileOnly files(extract).asFileTree.matching { include '**/*.jar' }
+    runtimeOnly aero
+}

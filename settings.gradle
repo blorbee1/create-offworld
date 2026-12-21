@@ -1,0 +1,15 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        maven { url = 'https://maven.neoforged.net/releases' }
+    }
+    plugins {
+        id 'net.neoforged.moddev' version moddev_version
+    }
+}
+
+rootProject.name = 'create_offworld'
+include 'offworld-bundled'
+['pneumatics', 'offworld', 'cosmos'].each {
+    include "$it:common", "$it:neoforge"
+}

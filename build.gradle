@@ -1,0 +1,139 @@
+plugins {
+    id 'net.neoforged.moddev' apply false
+}
+
+allprojects {
+    version = path.startsWith(':pneumatics:') ? pneumatics_version : offworld_version
+    group = 'com.blorbee'
+
+    repositories {
+        maven { url = 'https://maven.createmod.net'; content { includeGroup 'com.simibubi.create'; includeGroup 'net.createmod.ponder'; includeGroup 'dev.engine-room.flywheel' } }
+        maven { url = 'https://mvn.devos.one/snapshots'; content { includeGroup 'com.tterrag.registrate' } }
+        maven { url = 'https://maven.ryanhcode.dev/releases'; content { includeGroup 'dev.ryanhcode.sable' } }
+        maven { url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
+    }
+}
+
+def metadata = [mod_license: mod_license]
+['loader', 'minecraft', 'neo', 'create', 'sable', 'aeronautics', 'offworld', 'pneumatics'].each {
+    def key = "${it}_version_range".toString()
+    metadata[key] = property(key)
+}
+
+subprojects {
+    plugins.withId('java') {
+        def values = metadata + [mod_version: project.version]
+        processResources {
+            inputs.properties values
+            filesMatching('META-INF/neoforge.mods.toml') { expand values }
+            exclude '**/.gitkeep'
+        }
+        jar { from rootProject.file('LICENSE.md') }
+    }
+}
+
+def modules = [pneumatics: 'pneumatics', offworld: 'offworld', cosmos: 'offworld_cosmos']
+modules.each { name, id ->
+    def common = project(":${name}:common")
+    common.apply plugin: 'base'
+
+    project(":${name}:neoforge") { p ->
+        apply plugin: 'java-library'
+        apply plugin: 'net.neoforged.moddev'
+        group = "com.blorbee.$name"
+        base.archivesName = id
+        java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+        def generated = rootProject.file("generated/$id")
+
+        sourceSets.main {
+            java.srcDir common.file('src/main/java')
+            resources.srcDirs common.file('src/main/resources'), generated
+            resources.exclude '**/.cache/**'
+        }
+
+        dependencies {
+            // Create & Registrate
+            implementation("com.simibubi.create:create-${minecraft_version}:${create_version}:slim") { transitive = false }
+            implementation "net.createmod.ponder:ponder-neoforge:${ponder_version}+mc${minecraft_version}"
+            compileOnly "dev.engine-room.flywheel:flywheel-neoforge-api-${minecraft_version}:${flywheel_version}"
+            runtimeOnly "dev.engine-room.flywheel:flywheel-neoforge-${minecraft_version}:${flywheel_version}"
+            implementation "com.tterrag.registrate:Registrate:${registrate_version}"
+
+            if (name == 'offworld')
+                implementation project(':pneumatics:neoforge')
+            if (name == 'cosmos')
+                implementation project(':offworld:neoforge')
+        }
+
+        neoForge {
+            version = neo_version
+            parchment {
+                mappingsVersion = parchment_version
+                minecraftVersion = minecraft_version
+            }
+
+            modules.take(modules.keySet().toList().indexOf(name) + 1).each { key, namespace ->
+                mods.create(namespace) {
+                    sourceSet project(":${key}:neoforge").sourceSets.main
+                }
+            }
+
+            if (name != 'offworld') {
+                def standalone = name == 'pneumatics'
+                def label = standalone ? 'pneumatics' : 'offworld'
+                def title = standalone ? 'Pneumatics' : 'Offworld Bundled'
+                def targets = standalone ? [pneumatics: id] : modules
+
+                runs {
+                    create("${label}Client") {
+                        client()
+                        ideName = "$title Client"
+                        gameDirectory = rootProject.file("runs/$label")
+                    }
+                    create("${label}Server") {
+                        server()
+                        ideName = "$title Server"
+                        programArgument '--nogui'
+                        gameDirectory = rootProject.file("runs/${label}Server")
+                    }
+                    create("${label}Data") {
+                        data()
+                        ideName = "$title Data Gen"
+                        gameDirectory = rootProject.file("runs/${label}Data")
+                        def output = standalone ? generated : rootProject.file('generated')
+                        programArguments.addAll '--all', '--existing-mod', 'create', '--output', output.absolutePath
+                        targets.each { key, namespace ->
+                            programArguments.addAll '--mod', namespace, '--existing', rootProject.file("$key/common/src/main/resources").absolutePath
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+if (providers.gradleProperty('testBundle').isPresent()) {
+    apply plugin: 'java-library'
+    apply plugin: 'net.neoforged.moddev'
+    java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+    neoForge {
+        version = neo_version
+        runs {
+            bundledClient {
+                client()
+                ideName = 'Bundled Client'
+                gameDirectory = file('runs/bundled')
+            }
+        }
+    }
+
+    dependencies {
+        runtimeOnly(project(':offworld-bundled')) { transitive = false }
+        runtimeOnly "maven.modrinth:create-aeronautics:${aeronautics_version}+mc${minecraft_version}"
+        runtimeOnly("dev.ryanhcode.sable:sable-neoforge-${minecraft_version}:${sable_version}") { transitive = false }
+        runtimeOnly("com.simibubi.create:create-${minecraft_version}:${create_version}") { transitive = false }
+    }
+
+    jar.enabled = false
+}
