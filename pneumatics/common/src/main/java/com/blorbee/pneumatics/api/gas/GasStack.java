@@ -1,6 +1,8 @@
 package com.blorbee.pneumatics.api.gas;
 
+import com.blorbee.pneumatics.registry.PneumaticsDataComponents;
 import com.blorbee.pneumatics.registry.PneumaticsGases;
+import com.mojang.serialization.DataResult;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.handler.codec.DecoderException;
@@ -10,6 +12,7 @@ import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.PatchedDataComponentMap;
+import net.minecraft.core.component.TypedDataComponent;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -26,12 +29,13 @@ import java.util.Optional;
 public final class GasStack implements DataComponentHolder {
     public static final GasStack EMPTY = new GasStack();
 
-    private static final Codec<GasStack> NON_EMPTY = RecordCodecBuilder.create(instance -> instance.group(
+    private static final Codec<GasStack> NON_EMPTY = RecordCodecBuilder.<GasStack>create(instance -> instance.group(
         RegistryFixedCodec.create(PneumaticsGases.REGISTRY).fieldOf("id").forGetter(GasStack::getGasHolder),
         ExtraCodecs.POSITIVE_INT.fieldOf("amount").forGetter(GasStack::getAmount),
         DataComponentPatch.CODEC.optionalFieldOf("components", DataComponentPatch.EMPTY)
             .forGetter(stack -> stack.components.asPatch())
-    ).apply(instance, GasStack::new));
+    ).apply(instance, GasStack::new)).validate(stack -> stack.validComposition()
+        ? DataResult.success(stack) : DataResult.error(() -> "Only Mixed Gas can have a composition"));
 
     public static final Codec<GasStack> CODEC = ExtraCodecs.optionalEmptyMap(NON_EMPTY)
         .xmap(value -> value.orElse(EMPTY), stack -> stack.isEmpty() ? Optional.empty() : Optional.of(stack));
@@ -46,7 +50,12 @@ public final class GasStack implements DataComponentHolder {
                 throw new DecoderException("Negative gas amount: " + amount);
             if (amount == 0)
                 return EMPTY;
-            return new GasStack(GAS.decode(buffer), amount, DataComponentPatch.STREAM_CODEC.decode(buffer));
+
+            GasStack stack = new GasStack(GAS.decode(buffer), amount, DataComponentPatch.STREAM_CODEC.decode(buffer));
+            if (!stack.validComposition())
+                throw new DecoderException("Gas composition does not match its ID");
+
+            return stack;
         }
 
         @Override
@@ -70,6 +79,21 @@ public final class GasStack implements DataComponentHolder {
 
     public GasStack(Holder<Gas> gas, int amount) {
         this(gas, amount, DataComponentPatch.EMPTY);
+        if (!validComposition())
+            throw new IllegalArgumentException("Use GasStack.mixed to supply a composition");
+    }
+
+    public static GasStack mixed(Holder<Gas> gas, int amount, GasComposition composition) {
+        if (!gas.is(PneumaticsGases.MIXED_GAS))
+            throw new IllegalArgumentException("Expected Mixed Gas");
+
+        return new GasStack(gas, amount, DataComponentPatch.builder()
+            .set(PneumaticsDataComponents.COMPOSITION, Objects.requireNonNull(composition))
+            .build());
+    }
+
+    private boolean validComposition() {
+        return is(PneumaticsGases.MIXED_GAS) == components.has(PneumaticsDataComponents.COMPOSITION);
     }
 
     private GasStack(Holder<Gas> gas, int amount, DataComponentPatch patch) {
@@ -129,11 +153,19 @@ public final class GasStack implements DataComponentHolder {
 
     public <T> void set(DataComponentType<T> type, T value) {
         requireGas();
+        if (type == PneumaticsDataComponents.COMPOSITION && !is(PneumaticsGases.MIXED_GAS))
+            throw new IllegalArgumentException("Only Mixed Gas can hold a composition");
         components.set(type, Objects.requireNonNull(value));
+    }
+
+    <T> void set(TypedDataComponent<T> component) {
+        set(component.type(), component.value());
     }
 
     public <T> void remove(DataComponentType<T> type) {
         requireGas();
+        if (type == PneumaticsDataComponents.COMPOSITION && is(PneumaticsGases.MIXED_GAS))
+            throw new IllegalArgumentException("Mixed Gas requires a composition");
         components.remove(type);
     }
 
@@ -186,6 +218,10 @@ public final class GasStack implements DataComponentHolder {
     }
 
     public static boolean canMerge(GasStack first, GasStack second) {
-        return !first.isEmpty() && isSameGasSameComponents(first, second);
+        return merge(first, second).isPresent();
+    }
+
+    public static Optional<GasStack> merge(GasStack first, GasStack second) {
+        return GasComponentMergers.merge(first, second);
     }
 }

@@ -33,7 +33,7 @@ import static com.blorbee.pneumatics.api.storage.IGasHandler.Action.SIMULATE;
 @PrefixGameTestTemplate(false)
 public final class GasStorageTests {
     private static final String TEMPLATE = "village/plains/plains_lamp_1";
-    private static final DataComponentType<Integer> SAMPLE = DataComponentType.<Integer>builder()
+    static final DataComponentType<Integer> SAMPLE = DataComponentType.<Integer>builder()
         .persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT).build();
 
     @SubscribeEvent

@@ -49,15 +49,17 @@ public final class GasTank implements IGasHandler {
 
     @Override
     public int fill(GasStack resource, Action action) {
-        if (!isGasValid(0, resource) || !contents.isEmpty() && !GasStack.canMerge(contents, resource))
+        int accepted = Math.min(resource.getAmount(), capacity - contents.getAmount());
+        if (accepted == 0 || !isGasValid(0, resource))
             return 0;
 
-        int accepted = Math.min(resource.getAmount(), capacity - contents.getAmount());
-        if (accepted > 0 && action == Action.EXECUTE) {
-            if (contents.isEmpty())
-                contents = resource.copyWithAmount(accepted);
-            else
-                contents.grow(accepted);
+        GasStack incoming = resource.copyWithAmount(accepted);
+        GasStack result = contents.isEmpty() ? incoming : GasStack.merge(contents, incoming).orElse(GasStack.EMPTY);
+        if (result.isEmpty())
+            return 0;
+
+        if (action == Action.EXECUTE) {
+            contents = result;
             onChanged.run();
         }
         return accepted;

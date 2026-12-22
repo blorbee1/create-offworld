@@ -54,6 +54,10 @@ modules.each { name, id ->
             resources.srcDirs common.file('src/main/resources'), common.file('src/generated/resources'), file('src/generated/resources')
             resources.exclude '**/.cache/**'
         }
+        sourceSets.test {
+            java.srcDir common.file('src/test/java')
+            resources.srcDir common.file('src/test/resources')
+        }
 
         dependencies {
             // Create & Registrate
@@ -73,8 +77,7 @@ modules.each { name, id ->
 
         neoForge {
             version = neo_version
-            if (name == 'pneumatics')
-                addModdingDependenciesTo(sourceSets.test)
+            addModdingDependenciesTo(sourceSets.test)
             parchment {
                 mappingsVersion = parchment_version
                 minecraftVersion = minecraft_version
@@ -92,11 +95,13 @@ modules.each { name, id ->
                 def title = standalone ? 'Pneumatics' : 'Offworld Bundled'
                 def targets = standalone ? [pneumatics: id] : modules
 
-                def gasTestMod = p.objects.newInstance(net.neoforged.moddevgradle.dsl.ModModel, 'pneumatics')
-                def gasSources = project(':pneumatics:neoforge').sourceSets
-                gasTestMod.sourceSet(gasSources.main)
-                gasTestMod.sourceSet(gasSources.test)
-                def testMods = mods.findAll { it.name != 'pneumatics' } + [gasTestMod]
+                def testMods = targets.collect { key, namespace ->
+                    def testMod = p.objects.newInstance(net.neoforged.moddevgradle.dsl.ModModel, namespace)
+                    def sources = project(":${key}:neoforge").sourceSets
+                    testMod.sourceSet(sources.main)
+                    testMod.sourceSet(sources.test)
+                    testMod
+                }
 
                 runs {
                     register("${label}GasTests") {
@@ -104,7 +109,7 @@ modules.each { name, id ->
                         disableIdeRun()
                         loadedMods = testMods
                         gameDirectory = rootProject.file("runs/${label}GasTests")
-                        systemProperty 'neoforge.enabledGameTestNamespaces', 'minecraft'
+                        systemProperty 'neoforge.enabledGameTestNamespaces', (['minecraft'] + targets.values()).join(',')
                     }
                     register("${label}Client") {
                         client()
@@ -152,6 +157,13 @@ modules.each { name, id ->
             }
         }
     }
+}
+
+tasks.register('runAllTests') {
+    group = 'verification'
+    description = 'Run project checks, standalone Pneumatics and combined GameTests.'
+    dependsOn subprojects.collect { it.tasks.matching { task -> task.name == 'check' } }
+    dependsOn ':pneumatics:neoforge:runPneumaticsGasTests', ':cosmos:neoforge:runOffworldGasTests'
 }
 
 if (providers.gradleProperty('testBundle').isPresent()) {

@@ -1,6 +1,9 @@
 package com.blorbee.pneumatics;
 
+import com.blorbee.pneumatics.api.gas.GasComponentMergers;
+import com.blorbee.pneumatics.api.gas.GasComposition;
 import com.blorbee.pneumatics.data.PneumaticsLang;
+import com.blorbee.pneumatics.registry.PneumaticsDataComponents;
 import com.blorbee.pneumatics.registry.PneumaticsGases;
 import com.mojang.logging.LogUtils;
 import com.simibubi.create.foundation.data.CreateRegistrate;
@@ -24,6 +27,7 @@ public final class Pneumatics {
 
     public static void init() {
         PneumaticsGases.register();
+        GasComponentMergers.register(PneumaticsDataComponents.COMPOSITION, GasComposition::merge);
         getRegistrate().addDataGenerator(ProviderType.LANG, PneumaticsLang::registrateLang);
 
         getRegistrate().setTooltipModifierFactory(item ->
