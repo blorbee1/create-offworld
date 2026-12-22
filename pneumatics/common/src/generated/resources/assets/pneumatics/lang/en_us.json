@@ -1,0 +1,8 @@
+{
+  "gas.pneumatics.air": "Air",
+  "gas.pneumatics.carbon_dioxide": "Carbon Dioxide",
+  "gas.pneumatics.enriched_air": "Enriched Air",
+  "gas.pneumatics.mixed_gas": "Mixed Gas",
+  "gas.pneumatics.nitrogen": "Nitrogen",
+  "gas.pneumatics.oxygen": "Oxygen"
+}

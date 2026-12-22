@@ -128,6 +128,10 @@ modules.each { name, id ->
                             previous = p.tasks.named("run${runName.capitalize()}")
                     }
                 }
+
+                runs.each { run ->
+                    run.taskBefore(p.tasks.named("prepare${run.name.capitalize()}Run"))
+                }
             }
         }
     }

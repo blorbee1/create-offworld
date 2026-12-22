@@ -1,6 +1,7 @@
 package com.blorbee.pneumatics;
 
 import com.blorbee.pneumatics.data.PneumaticsLang;
+import com.blorbee.pneumatics.registry.PneumaticsGases;
 import com.mojang.logging.LogUtils;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.simibubi.create.foundation.item.ItemDescription;
@@ -10,6 +11,7 @@ import com.tterrag.registrate.providers.ProviderType;
 import com.tterrag.registrate.util.nullness.NonNullSupplier;
 import net.createmod.catnip.lang.FontHelper;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import org.slf4j.Logger;
 
@@ -21,7 +23,9 @@ public final class Pneumatics {
         CreateRegistrate.create(MOD_ID).defaultCreativeTab((ResourceKey<CreativeModeTab>) null));
 
     public static void init() {
+        PneumaticsGases.register();
         getRegistrate().addDataGenerator(ProviderType.LANG, PneumaticsLang::registrateLang);
+
         getRegistrate().setTooltipModifierFactory(item ->
             new ItemDescription.Modifier(item, FontHelper.Palette.STANDARD_CREATE)
                 .andThen(TooltipModifier.mapNull(KineticStats.create(item))));
@@ -29,5 +33,9 @@ public final class Pneumatics {
 
     public static CreateRegistrate getRegistrate() {
         return REGISTRATE.get();
+    }
+
+    public static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(Pneumatics.MOD_ID, path);
     }
 }
