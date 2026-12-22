@@ -69,7 +69,7 @@ modules.each { name, id ->
 
             implementation("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}")
 
-            if (name == 'offworld')
+            if (name == 'offworld' || name == 'cosmos')
                 implementation project(':pneumatics:neoforge')
             if (name == 'cosmos')
                 implementation project(':offworld:neoforge')

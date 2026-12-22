@@ -4,5 +4,11 @@
   "gas.pneumatics.enriched_air": "Enriched Air",
   "gas.pneumatics.mixed_gas": "Mixed Gas",
   "gas.pneumatics.nitrogen": "Nitrogen",
-  "gas.pneumatics.oxygen": "Oxygen"
+  "gas.pneumatics.oxygen": "Oxygen",
+  "item.pneumatics.gas_canister": "Gas Canister",
+  "itemGroup.pneumatics": "Create Pneumatics",
+  "itemGroup.section.pneumatics": "Pneumatics",
+  "pneumatics.canister.empty": "Empty",
+  "pneumatics.canister.fill": "%1$s %2$s / %3$s mB",
+  "pneumatics.canister.ingredient": " %1$s %2$s mB"
 }

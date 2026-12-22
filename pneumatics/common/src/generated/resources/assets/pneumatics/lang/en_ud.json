@@ -4,5 +4,11 @@
   "gas.pneumatics.enriched_air": "ɹıⱯ pǝɥɔıɹuƎ",
   "gas.pneumatics.mixed_gas": "sɐ⅁ pǝxıW",
   "gas.pneumatics.nitrogen": "uǝboɹʇıN",
-  "gas.pneumatics.oxygen": "uǝbʎxO"
+  "gas.pneumatics.oxygen": "uǝbʎxO",
+  "item.pneumatics.gas_canister": "ɹǝʇsıuɐƆ sɐ⅁",
+  "itemGroup.pneumatics": "sɔıʇɐɯnǝuԀ ǝʇɐǝɹƆ",
+  "itemGroup.section.pneumatics": "sɔıʇɐɯnǝuԀ",
+  "pneumatics.canister.empty": "ʎʇdɯƎ",
+  "pneumatics.canister.fill": "ᗺɯ %3$s / %2$s %1$s",
+  "pneumatics.canister.ingredient": "ᗺɯ %2$s %1$s "
 }

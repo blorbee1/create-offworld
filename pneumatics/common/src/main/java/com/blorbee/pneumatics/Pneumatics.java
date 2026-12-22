@@ -3,8 +3,10 @@ package com.blorbee.pneumatics;
 import com.blorbee.pneumatics.api.gas.GasComponentMergers;
 import com.blorbee.pneumatics.api.gas.GasComposition;
 import com.blorbee.pneumatics.data.PneumaticsLang;
+import com.blorbee.pneumatics.registry.PneumaticsCreativeTab;
 import com.blorbee.pneumatics.registry.PneumaticsDataComponents;
 import com.blorbee.pneumatics.registry.PneumaticsGases;
+import com.blorbee.pneumatics.registry.PneumaticsItems;
 import com.mojang.logging.LogUtils;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.simibubi.create.foundation.item.ItemDescription;
@@ -26,6 +28,9 @@ public final class Pneumatics {
         CreateRegistrate.create(MOD_ID).defaultCreativeTab((ResourceKey<CreativeModeTab>) null));
 
     public static void init() {
+        PneumaticsCreativeTab.registerSection(PneumaticsCreativeTab.Order.PNEUMATICS, MOD_ID, PneumaticsLang.section(),
+            0xAA000000, 0xFFFFE68A, 0xFFD9A34F);
+
         PneumaticsGases.register();
         GasComponentMergers.register(PneumaticsDataComponents.COMPOSITION, GasComposition::merge);
         getRegistrate().addDataGenerator(ProviderType.LANG, PneumaticsLang::registrateLang);
@@ -33,6 +38,8 @@ public final class Pneumatics {
         getRegistrate().setTooltipModifierFactory(item ->
             new ItemDescription.Modifier(item, FontHelper.Palette.STANDARD_CREATE)
                 .andThen(TooltipModifier.mapNull(KineticStats.create(item))));
+
+        PneumaticsItems.register();
     }
 
     public static CreateRegistrate getRegistrate() {
