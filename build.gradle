@@ -46,11 +46,10 @@ modules.each { name, id ->
         group = "com.blorbee.$name"
         base.archivesName = id
         java.toolchain.languageVersion = JavaLanguageVersion.of(21)
-        def generated = rootProject.file("generated/$id")
 
         sourceSets.main {
             java.srcDir common.file('src/main/java')
-            resources.srcDirs common.file('src/main/resources'), generated
+            resources.srcDirs common.file('src/main/resources'), common.file('src/generated/resources'), file('src/generated/resources')
             resources.exclude '**/.cache/**'
         }
 
@@ -101,15 +100,32 @@ modules.each { name, id ->
                         programArgument '--nogui'
                         gameDirectory = rootProject.file("runs/${label}Server")
                     }
-                    create("${label}Data") {
-                        data()
-                        ideName = "$title Data Gen"
-                        gameDirectory = rootProject.file("runs/${label}Data")
-                        def output = standalone ? generated : rootProject.file('generated')
-                        programArguments.addAll '--all', '--existing-mod', 'create', '--output', output.absolutePath
-                        targets.each { key, namespace ->
-                            programArguments.addAll '--mod', namespace, '--existing', rootProject.file("$key/common/src/main/resources").absolutePath
+
+                    def previous = null
+                    targets.each { key, namespace ->
+                        def visible = key == name
+                        def runName = visible ? "${label}Data" : "bundled${key.capitalize()}Data"
+                        def prerequisite = previous
+                        create(runName) {
+                            data()
+
+                            if (visible)
+                                ideName = "$title Data Gen"
+                            else
+                                disableIdeRun()
+
+                            if (prerequisite != null)
+                                taskBefore(prerequisite)
+                            gameDirectory = rootProject.file("runs/$runName")
+                            programArguments.addAll '--all', '--existing-mod', 'create', '--mod', namespace,
+                                '--output', rootProject.file("$key/common/src/generated/resources").absolutePath
+                            targets.keySet().each { mod ->
+                                programArguments.addAll '--existing', rootProject.file("$mod/common/src/main/resources").absolutePath
+                            }
                         }
+
+                        if (!visible)
+                            previous = p.tasks.named("run${runName.capitalize()}")
                     }
                 }
             }
