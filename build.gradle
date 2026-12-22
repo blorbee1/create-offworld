@@ -1,3 +1,5 @@
+//file:noinspection GroovyAssignabilityCheck
+
 plugins {
     id 'net.neoforged.moddev' apply false
 }
@@ -71,6 +73,8 @@ modules.each { name, id ->
 
         neoForge {
             version = neo_version
+            if (name == 'pneumatics')
+                addModdingDependenciesTo(sourceSets.test)
             parchment {
                 mappingsVersion = parchment_version
                 minecraftVersion = minecraft_version
@@ -88,13 +92,26 @@ modules.each { name, id ->
                 def title = standalone ? 'Pneumatics' : 'Offworld Bundled'
                 def targets = standalone ? [pneumatics: id] : modules
 
+                def gasTestMod = p.objects.newInstance(net.neoforged.moddevgradle.dsl.ModModel, 'pneumatics')
+                def gasSources = project(':pneumatics:neoforge').sourceSets
+                gasTestMod.sourceSet(gasSources.main)
+                gasTestMod.sourceSet(gasSources.test)
+                def testMods = mods.findAll { it.name != 'pneumatics' } + [gasTestMod]
+
                 runs {
-                    create("${label}Client") {
+                    register("${label}GasTests") {
+                        type = 'gameTestServer'
+                        disableIdeRun()
+                        loadedMods = testMods
+                        gameDirectory = rootProject.file("runs/${label}GasTests")
+                        systemProperty 'neoforge.enabledGameTestNamespaces', 'minecraft'
+                    }
+                    register("${label}Client") {
                         client()
                         ideName = "$title Client"
                         gameDirectory = rootProject.file("runs/$label")
                     }
-                    create("${label}Server") {
+                    register("${label}Server") {
                         server()
                         ideName = "$title Server"
                         programArgument '--nogui'
@@ -106,7 +123,7 @@ modules.each { name, id ->
                         def visible = key == name
                         def runName = visible ? "${label}Data" : "bundled${key.capitalize()}Data"
                         def prerequisite = previous
-                        create(runName) {
+                        register(runName) {
                             data()
 
                             if (visible)
