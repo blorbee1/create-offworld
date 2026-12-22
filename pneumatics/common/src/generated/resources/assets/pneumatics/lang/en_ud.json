@@ -1,4 +1,6 @@
 {
+  "block.pneumatics.creative_gas_tank": "ʞuɐ⟘ sɐ⅁ ǝʌıʇɐǝɹƆ",
+  "block.pneumatics.pressurized_tank": "ʞuɐ⟘ pǝzıɹnssǝɹԀ",
   "gas.pneumatics.air": "ɹıⱯ",
   "gas.pneumatics.carbon_dioxide": "ǝpıxoıᗡ uoqɹɐƆ",
   "gas.pneumatics.enriched_air": "ɹıⱯ pǝɥɔıɹuƎ",
@@ -9,6 +11,5 @@
   "itemGroup.pneumatics": "sɔıʇɐɯnǝuԀ ǝʇɐǝɹƆ",
   "itemGroup.section.pneumatics": "sɔıʇɐɯnǝuԀ",
   "pneumatics.canister.empty": "ʎʇdɯƎ",
-  "pneumatics.canister.fill": "ᗺɯ %3$s / %2$s %1$s",
-  "pneumatics.canister.ingredient": "ᗺɯ %2$s %1$s "
+  "pneumatics.gui.goggles.gas_container": ":oɟuI ɹǝuıɐʇuoƆ sɐ⅁"
 }

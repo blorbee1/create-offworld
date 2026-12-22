@@ -38,7 +38,11 @@ public final class PneumaticsCreativeTab {
         main = CreativeModeTab.builder()
             .title(title)
             .icon(PneumaticsItems.GAS_CANISTER::asStack)
-            .displayItems((parameters, output) -> output.accept(PneumaticsItems.GAS_CANISTER.asStack()))
+            .displayItems((parameters, output) -> {
+                output.accept(PneumaticsItems.GAS_CANISTER.asStack());
+                output.accept(PneumaticsBlocks.PRESSURIZED_TANK.asStack());
+                output.accept(PneumaticsBlocks.CREATIVE_GAS_TANK.asStack());
+            })
             .build();
 
         return main;

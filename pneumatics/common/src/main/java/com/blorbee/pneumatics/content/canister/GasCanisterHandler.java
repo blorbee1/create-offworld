@@ -3,13 +3,14 @@ package com.blorbee.pneumatics.content.canister;
 import com.blorbee.pneumatics.api.gas.GasStack;
 import com.blorbee.pneumatics.api.storage.GasTank;
 import com.blorbee.pneumatics.api.storage.IGasHandlerItem;
+import com.blorbee.pneumatics.api.storage.StoredGas;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.Objects;
 
 import static com.blorbee.pneumatics.registry.PneumaticsDataComponents.CANISTER_CONTENTS;
 
-public final class GasCanisterHandler implements IGasHandlerItem {
+public class GasCanisterHandler implements IGasHandlerItem {
     private final ItemStack container;
 
     public GasCanisterHandler(ItemStack container) {
@@ -35,17 +36,17 @@ public final class GasCanisterHandler implements IGasHandlerItem {
     @Override
     public int getTankCapacity(int tank) {
         Objects.checkIndex(tank, getTanks());
-        return CanisterContents.CAPACITY;
+        return GasCanisterItem.CAPACITY;
     }
 
     @Override
     public boolean isGasValid(int tank, GasStack stack) {
         Objects.checkIndex(tank, getTanks());
-        return container.getCount() == 1 && CanisterContents.canStore(stack);
+        return container.getCount() == 1 && StoredGas.canStore(stack);
     }
 
     private GasTank snapshot() {
-        GasTank tank = new GasTank(CanisterContents.CAPACITY);
+        GasTank tank = new GasTank(GasCanisterItem.CAPACITY);
         tank.fill(getGasInTank(0), Action.EXECUTE);
         return tank;
     }
@@ -55,7 +56,7 @@ public final class GasCanisterHandler implements IGasHandlerItem {
         if (remaining.isEmpty())
             container.remove(CANISTER_CONTENTS);
         else
-            container.set(CANISTER_CONTENTS, CanisterContents.of(remaining));
+            container.set(CANISTER_CONTENTS, StoredGas.of(remaining, GasCanisterItem.CAPACITY));
     }
 
     @Override

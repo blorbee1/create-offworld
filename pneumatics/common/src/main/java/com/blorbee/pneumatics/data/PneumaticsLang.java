@@ -8,7 +8,7 @@ import net.createmod.catnip.lang.LangBuilder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
-public final class PneumaticsLang {
+public class PneumaticsLang {
     public static LangBuilder builder() {
         return new LangBuilder(Pneumatics.MOD_ID);
     }

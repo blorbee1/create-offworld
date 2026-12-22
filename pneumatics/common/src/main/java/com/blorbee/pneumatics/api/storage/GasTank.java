@@ -24,6 +24,12 @@ public final class GasTank implements IGasHandler {
         this.onChanged = Objects.requireNonNull(onChanged);
     }
 
+    public void load(GasStack stack) {
+        if (!stack.isEmpty() && !isGasValid(0, stack))
+            throw new IllegalArgumentException("Invalid tank contents");
+        contents = stack.copy();
+    }
+
     @Override
     public int getTanks() {
         return 1;
@@ -50,7 +56,7 @@ public final class GasTank implements IGasHandler {
     @Override
     public int fill(GasStack resource, Action action) {
         int accepted = Math.min(resource.getAmount(), capacity - contents.getAmount());
-        if (accepted == 0 || !isGasValid(0, resource))
+        if (accepted <= 0 || !isGasValid(0, resource))
             return 0;
 
         GasStack incoming = resource.copyWithAmount(accepted);

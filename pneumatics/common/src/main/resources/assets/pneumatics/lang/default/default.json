@@ -2,6 +2,5 @@
     "itemGroup.pneumatics": "Create Pneumatics",
     "itemGroup.section.pneumatics": "Pneumatics",
     "pneumatics.canister.empty": "Empty",
-    "pneumatics.canister.fill": "%1$s %2$s / %3$s mB",
-    "pneumatics.canister.ingredient": " %1$s %2$s mB"
+    "pneumatics.gui.goggles.gas_container": "Gas Container Info:"
 }

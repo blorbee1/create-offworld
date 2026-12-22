@@ -3,6 +3,8 @@ package com.blorbee.pneumatics;
 import com.blorbee.pneumatics.api.gas.GasComponentMergers;
 import com.blorbee.pneumatics.api.gas.GasComposition;
 import com.blorbee.pneumatics.data.PneumaticsLang;
+import com.blorbee.pneumatics.registry.PneumaticsBlockEntities;
+import com.blorbee.pneumatics.registry.PneumaticsBlocks;
 import com.blorbee.pneumatics.registry.PneumaticsCreativeTab;
 import com.blorbee.pneumatics.registry.PneumaticsDataComponents;
 import com.blorbee.pneumatics.registry.PneumaticsGases;
@@ -40,6 +42,8 @@ public final class Pneumatics {
                 .andThen(TooltipModifier.mapNull(KineticStats.create(item))));
 
         PneumaticsItems.register();
+        PneumaticsBlocks.register();
+        PneumaticsBlockEntities.register();
     }
 
     public static CreateRegistrate getRegistrate() {

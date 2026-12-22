@@ -3,15 +3,18 @@ package com.blorbee.pneumatics;
 import com.blorbee.pneumatics.api.gas.GasComposition;
 import com.blorbee.pneumatics.api.gas.GasStack;
 import com.blorbee.pneumatics.content.canister.GasCanisterItem;
+import com.blorbee.pneumatics.registry.PneumaticsBlocks;
 import com.blorbee.pneumatics.registry.PneumaticsCreativeTab;
 import com.blorbee.pneumatics.registry.PneumaticsDataComponents;
 import com.blorbee.pneumatics.registry.PneumaticsItems;
 import io.netty.buffer.Unpooled;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
@@ -23,6 +26,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.network.connection.ConnectionType;
 
 import java.util.ArrayList;
+import java.util.Optional;
 
 import static com.blorbee.pneumatics.api.PneumaticsCapabilities.GAS_HANDLER_ITEM;
 import static com.blorbee.pneumatics.api.storage.IGasHandler.Action.EXECUTE;
@@ -93,10 +97,12 @@ public final class GasCanisterTests {
         var items = tab.getDisplayItems().stream().filter(item -> item.is(PneumaticsItems.GAS_CANISTER.get())).toList();
         helper.assertTrue(items.size() == 1, "Expected just one canister");
         helper.assertTrue(GasCanisterItem.contents(items.getFirst()).isEmpty(), "Creative canister should be empty");
-        var picker = new ArrayList<>(items);
+        var picker = new ArrayList<>(tab.getDisplayItems());
+        helper.assertTrue(picker.stream().anyMatch(stack -> stack.is(PneumaticsBlocks.PRESSURIZED_TANK.asItem()))
+            && picker.stream().anyMatch(stack -> stack.is(PneumaticsBlocks.CREATIVE_GAS_TANK.asItem())), "Missing tanks");
         var banners = PneumaticsCreativeTab.layout(tab, picker);
         helper.assertTrue(banners.size() == 1 && banners.get(0).namespace().equals(Pneumatics.MOD_ID), "Missing Pneumatics banner");
-        helper.assertTrue(picker.size() == 10 && picker.subList(0, 9).stream().allMatch(ItemStack::isEmpty)
+        helper.assertTrue(picker.subList(0, 9).stream().allMatch(ItemStack::isEmpty)
             && picker.get(9) == items.getFirst(), "Banner should occupy one empty row above the canister");
         helper.succeed();
     }
@@ -110,9 +116,27 @@ public final class GasCanisterTests {
         mixed.getCapability(GAS_HANDLER_ITEM).fill(GasStack.mixed(gases.getHolderOrThrow(MIXED_GAS), 1000, composition), EXECUTE);
         var tooltip = new ArrayList<Component>();
         mixed.getItem().appendHoverText(mixed, Item.TooltipContext.EMPTY, tooltip, TooltipFlag.NORMAL);
+        helper.assertTrue(tooltip.size() == 4 && tooltip.getFirst().getString().startsWith(" ")
+            && tooltip.get(1).getString().startsWith(" "), "Missing canister indent");
+        helper.assertTrue(hasColor(tooltip.getFirst(), "Mixed Gas", gases.getHolderOrThrow(MIXED_GAS).value().color()),
+            "Mixed gas name color");
+        helper.assertTrue(hasColor(tooltip.get(1), "1", ChatFormatting.GOLD.getColor()), "Total should be gold");
+        for (Component line : tooltip.subList(2, 4)) {
+            boolean air = line.getString().contains("Air");
+            helper.assertTrue(line.getString().startsWith("  "), "Missing ingredient indent");
+            helper.assertTrue(hasColor(line, air ? "Air" : "Oxygen", gases.getHolderOrThrow(air ? AIR : OXYGEN).value().color()),
+                "Ingredient name color");
+            helper.assertTrue(hasColor(line, air ? "750" : "250", ChatFormatting.GRAY.getColor()), "Ingredient amount color");
+        }
         String text = tooltip.stream().map(Component::getString).toList().toString();
         helper.assertTrue(text.contains("750") && text.contains("Air") && text.contains("250") && text.contains("Oxygen")
             && !text.contains("Nitrogen"), "Incorrect immediate contents: " + text);
         helper.succeed();
+    }
+
+    private static boolean hasColor(Component line, String part, int color) {
+        return line.visit((style, text) -> text.contains(part)
+            ? Optional.of(style.getColor() != null && style.getColor().getValue() == color)
+            : Optional.<Boolean>empty(), Style.EMPTY).orElse(false);
     }
 }
