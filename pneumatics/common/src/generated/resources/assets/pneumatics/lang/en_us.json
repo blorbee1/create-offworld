@@ -1,6 +1,8 @@
 {
   "block.pneumatics.creative_gas_tank": "Creative Gas Tank",
   "block.pneumatics.pressurized_tank": "Pressurized Tank",
+  "block.pneumatics.pressurized_vessel": "Pressurized Vessel",
+  "block.pneumatics.pressurized_vessel.tooltip.summary": "A _horizontal_ pressurized tank",
   "gas.pneumatics.air": "Air",
   "gas.pneumatics.carbon_dioxide": "Carbon Dioxide",
   "gas.pneumatics.enriched_air": "Enriched Air",

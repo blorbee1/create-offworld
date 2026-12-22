@@ -1,6 +1,8 @@
 {
   "block.pneumatics.creative_gas_tank": "ʞuɐ⟘ sɐ⅁ ǝʌıʇɐǝɹƆ",
   "block.pneumatics.pressurized_tank": "ʞuɐ⟘ pǝzıɹnssǝɹԀ",
+  "block.pneumatics.pressurized_vessel": "ןǝssǝΛ pǝzıɹnssǝɹԀ",
+  "block.pneumatics.pressurized_vessel.tooltip.summary": "ʞuɐʇ pǝzıɹnssǝɹd ‾ןɐʇuozıɹoɥ‾ Ɐ",
   "gas.pneumatics.air": "ɹıⱯ",
   "gas.pneumatics.carbon_dioxide": "ǝpıxoıᗡ uoqɹɐƆ",
   "gas.pneumatics.enriched_air": "ɹıⱯ pǝɥɔıɹuƎ",

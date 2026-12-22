@@ -1,15 +1,102 @@
 package com.blorbee.pneumatics.data;
 
+import com.blorbee.pneumatics.Pneumatics;
 import com.blorbee.pneumatics.content.tank.PressurizedTankBlock;
+import com.blorbee.pneumatics.content.tank.PressurizedVesselBlock;
 import com.tterrag.registrate.providers.DataGenContext;
 import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.PipeBlock;
+import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
+import net.neoforged.neoforge.client.model.generators.ModelBuilder;
+import net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder;
+import net.neoforged.neoforge.client.model.generators.ModelFile;
 
 public final class PneumaticsBlockStates {
     public static void tank(DataGenContext<Block, PressurizedTankBlock> ctx, RegistrateBlockstateProvider provider) {
-        var model = provider.models().withExistingParent(ctx.getName(), ResourceLocation.withDefaultNamespace("block/block"))
-            .texture("frame", provider.blockTexture(ctx.getEntry()))
+        ResourceLocation texture = provider.blockTexture(ctx.getEntry());
+        ModelFile model = frame(ctx.getName(), provider, texture);
+
+        if (ctx.getEntry().isCreative())
+            provider.simpleBlock(ctx.getEntry(), model);
+        else
+            connected(ctx.getEntry(), provider, Direction.Axis.Y);
+    }
+
+    public static void vessel(DataGenContext<Block, PressurizedVesselBlock> ctx, RegistrateBlockstateProvider provider) {
+        frame(ctx.getName(), provider, Pneumatics.id("block/pressurized_tank"));
+        connected(ctx.getEntry(), provider, Direction.Axis.X);
+        connected(ctx.getEntry(), provider, Direction.Axis.Z);
+    }
+
+    private static void connected(Block block, RegistrateBlockstateProvider provider, Direction.Axis axis) {
+        MultiPartBlockStateBuilder builder = provider.getMultipartBuilder(block);
+
+        for (Direction face : Direction.values()) {
+            if (face.getAxis() == axis) {
+                piece(provider, builder, axis, face, null);
+                continue;
+            }
+
+            for (Direction other : Direction.values()) {
+                if (other.getAxis() != axis && other.getAxis().ordinal() > face.getAxis().ordinal())
+                    piece(provider, builder, axis, face, other);
+            }
+        }
+    }
+
+    private static void piece(RegistrateBlockstateProvider provider, MultiPartBlockStateBuilder builder, Direction.Axis axis, Direction face, Direction other) {
+        String name = "block/tank/" + face.getName() + (other == null ? "" : "_" + other.getName());
+        ModelBuilder<BlockModelBuilder> model = provider.models().withExistingParent(name, ResourceLocation.withDefaultNamespace("block/block"))
+            .texture("frame", Pneumatics.id("block/pressurized_tank"))
+            .texture("particle", "#frame");
+
+        float[] from = {0, 0, 0};
+        float[] to = {16, 16, 16};
+        if (other == null) {
+            trim(from, to, face, 4);
+        } else {
+            trim(from, to, face, 2);
+            trim(from, to, other, 2);
+            for (int i = 0; i < 3; i++) {
+                if (i != axis.ordinal()) {
+                    from[i] += .01f;
+                    to[i] -= .01f;
+                }
+            }
+        }
+
+        float u = other == null ? 1 : 0;
+        var element = model.element().from(from[0], from[1], from[2]).to(to[0], to[1], to[2]);
+        for (Direction side : Direction.values()) {
+            element.face(side).texture("#frame").uvs(u + .1f, 6, u + .9f, 10).end();
+        }
+
+        element.end();
+        MultiPartBlockStateBuilder.PartBuilder part = builder.part().modelFile(model).addModel()
+            .condition(PipeBlock.PROPERTY_BY_DIRECTION.get(face), false);
+
+        if (other != null)
+            part.condition(PipeBlock.PROPERTY_BY_DIRECTION.get(other), false);
+        if (axis.isHorizontal())
+            part.condition(PressurizedVesselBlock.AXIS, axis);
+
+        part.end();
+    }
+
+    private static void trim(float[] from, float[] to, Direction face, int thickness) {
+        int index = face.getAxis().ordinal();
+        if (face.getAxisDirection() == Direction.AxisDirection.POSITIVE)
+            from[index] = 16 - thickness;
+        else
+            to[index] = thickness;
+    }
+
+    private static ModelFile frame(String name, RegistrateBlockstateProvider provider, ResourceLocation texture) {
+        ModelBuilder<BlockModelBuilder> model = provider.models().withExistingParent(name, ResourceLocation.withDefaultNamespace("block/block"))
+            .texture("frame", texture)
             .texture("particle", "#frame");
 
         model.element().from(0, 0, 0).to(16, 4, 16).textureAll("#frame").end();
@@ -20,6 +107,6 @@ public final class PneumaticsBlockStates {
             }
         }
 
-        provider.simpleBlock(ctx.getEntry(), model);
+        return model;
     }
 }

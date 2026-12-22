@@ -4,9 +4,11 @@ import com.blorbee.pneumatics.api.gas.GasComposition;
 import com.blorbee.pneumatics.api.gas.GasStack;
 import com.blorbee.pneumatics.content.canister.GasCanisterItem;
 import com.blorbee.pneumatics.content.tank.PressurizedTankBlockEntity;
+import com.blorbee.pneumatics.content.tank.PressurizedVesselBlock;
 import com.blorbee.pneumatics.data.GasTooltip;
 import com.blorbee.pneumatics.registry.PneumaticsBlocks;
 import com.blorbee.pneumatics.registry.PneumaticsItems;
+import com.simibubi.create.AllItems;
 import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -16,12 +18,19 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import static com.blorbee.pneumatics.api.PneumaticsCapabilities.GAS_HANDLER_BLOCK;
 import static com.blorbee.pneumatics.api.PneumaticsCapabilities.GAS_HANDLER_ITEM;
@@ -173,6 +182,184 @@ public final class PressurizedTankTests {
         tank.getGasHandler().fill(gas, EXECUTE);
         copy.handleUpdateTag(tank.getUpdateTag(access), access);
         helper.assertTrue(GasStack.matches(gas, copy.getGasHandler().getGasInTank(0)) && copy.getGasColor() != 0, "Sync lost gas or color");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void splitAndRejoin(GameTestHelper helper) {
+        var block = PneumaticsBlocks.PRESSURIZED_TANK.get();
+        var base = place(helper, block);
+        helper.setBlock(POS.above(), block);
+        helper.setBlock(POS.above(2), block);
+        var level = helper.getLevel();
+        int unit = FluidTankBlockEntity.getCapacityMultiplier();
+        var top = (PressurizedTankBlockEntity) level.getBlockEntity(base.getBlockPos().above(2));
+        helper.runAfterDelay(4, () -> {
+            helper.assertTrue(top.getController().equals(base.getBlockPos()), "Column did not form");
+            var air = new GasStack(level.registryAccess().registryOrThrow(REGISTRY).getHolderOrThrow(AIR), unit + 17);
+            helper.assertTrue(top.getGasHandler().fill(air, EXECUTE) == unit + 17, "Member insert failed");
+            helper.assertTrue(base.getGasHandler().getTankCapacity(0) == unit * 3, "Wrong capacity");
+            var copy = (PressurizedTankBlockEntity) block.newBlockEntity(top.getBlockPos(), top.getBlockState());
+            copy.handleUpdateTag(top.getUpdateTag(level.registryAccess()), level.registryAccess());
+            helper.assertTrue(copy.getGasHandler().getGasInTank(0).getAmount() == unit + 17
+                && copy.getController().equals(base.getBlockPos()) && copy.getPressure() == base.getPressure(), "Member sync failed");
+            helper.setBlock(POS.above(), Blocks.AIR);
+            helper.assertTrue(base.getGasHandler().getGasInTank(0).getAmount() == unit
+                && top.getGasHandler().getGasInTank(0).getAmount() == 17, "Split changed gas");
+            helper.setBlock(POS.above(), block);
+            helper.runAfterDelay(4, () -> {
+                helper.assertTrue(GasStack.matches(air, top.getGasHandler().getGasInTank(0)), "Rejoin changed gas");
+                helper.setBlock(POS, Blocks.AIR);
+                helper.runAfterDelay(4, () -> {
+                    helper.assertTrue(GasStack.matches(air, top.getGasHandler().getGasInTank(0)), "Lost controller gas");
+                    helper.setBlock(POS.above(), Blocks.AIR);
+                    helper.assertTrue(top.getGasHandler().getGasInTank(0).getAmount() == unit, "Wrong overflow");
+                    helper.succeed();
+                });
+            });
+        });
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void wideTank(GameTestHelper helper) {
+        var block = PneumaticsBlocks.PRESSURIZED_TANK.get();
+        var base = place(helper, block);
+        for (BlockPos pos : BlockPos.betweenClosed(POS, POS.offset(1, 1, 1)))
+            helper.setBlock(pos.immutable(), block);
+        helper.runAfterDelay(4, () -> {
+            int unit = FluidTankBlockEntity.getCapacityMultiplier();
+            helper.assertTrue(base.getGasHandler().getTankCapacity(0) == unit * 8, "Incomplete square tank");
+            for (BlockPos pos : BlockPos.betweenClosed(POS, POS.offset(1, 1, 1))) {
+                var part = (PressurizedTankBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(pos));
+                helper.assertTrue(part.getGasHandler() == base.getGasHandler(), "Multiple storage handlers");
+            }
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void horizontalVessel(GameTestHelper helper) {
+        var state = PneumaticsBlocks.PRESSURIZED_VESSEL.getDefaultState().setValue(PressurizedVesselBlock.AXIS, Direction.Axis.X);
+        helper.setBlock(POS, state);
+        helper.setBlock(POS.east(), state);
+        var tank = (PressurizedTankBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(POS));
+        int unit = FluidTankBlockEntity.getCapacityMultiplier();
+        helper.runAfterDelay(4, () -> {
+            helper.assertTrue(tank.getGasHandler().getTankCapacity(0) == unit * 2, "Horizontal vessel failed");
+            helper.setBlock(POS, state.rotate(Rotation.CLOCKWISE_90));
+            helper.runAfterDelay(4, () -> {
+                helper.assertTrue(tank.getGasHandler().getTankCapacity(0) == unit, "Perpendicular vessels joined");
+                helper.succeed();
+            });
+        });
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void incompatibleColumn(GameTestHelper helper) {
+        var block = PneumaticsBlocks.PRESSURIZED_TANK.get();
+        var base = place(helper, block);
+        helper.setBlock(POS.above(), block);
+        var top = (PressurizedTankBlockEntity) helper.getLevel().getBlockEntity(base.getBlockPos().above());
+        var gases = helper.getLevel().registryAccess().registryOrThrow(REGISTRY);
+        base.getGasHandler().fill(new GasStack(gases.getHolderOrThrow(AIR), 1), EXECUTE);
+        top.getGasHandler().fill(new GasStack(gases.getHolderOrThrow(OXYGEN), 1), EXECUTE);
+        helper.runAfterDelay(4, () -> {
+            helper.assertTrue(!base.getController().equals(top.getController()), "Different gases joined");
+            top.getGasHandler().drain(1, EXECUTE);
+            helper.runAfterDelay(4, () -> {
+                helper.assertTrue(base.getController().equals(top.getController()), "Empty part did not rejoin");
+                helper.succeed();
+            });
+        });
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void tankLimits(GameTestHelper helper) {
+        var block = PneumaticsBlocks.PRESSURIZED_TANK.get();
+        var base = place(helper, block);
+        for (int i = 1; i < 10; i++)
+            helper.setBlock(POS.above(i), block);
+        var creative = PneumaticsBlocks.CREATIVE_GAS_TANK.get();
+        helper.setBlock(POS.east(), creative);
+        helper.setBlock(POS.east().above(), creative);
+        helper.runAfterDelay(5, () -> {
+            int unit = FluidTankBlockEntity.getCapacityMultiplier();
+            var source = (PressurizedTankBlockEntity) helper.getLevel().getBlockEntity(base.getBlockPos().east());
+            helper.assertTrue(source.getGasHandler().getTankCapacity(0) == unit, "Creative tanks merged");
+            helper.assertTrue(base.getGasHandler().getTankCapacity(0) == 9 * unit, "Height limit failed");
+            helper.assertTrue(base.getBlockState().getValue(BlockStateProperties.UP), "Missing connected frame");
+            helper.assertTrue(!helper.getBlockState(POS.above(8)).getValue(BlockStateProperties.UP), "Joined across cap");
+            helper.succeed();
+        });
+    }
+
+    private static void expand(GameTestHelper helper, Block block, BlockPos pos, Direction face, int count, int left) {
+        var player = helper.makeMockPlayer(GameType.SURVIVAL);
+        var stack = new ItemStack(block, count);
+        player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+        var hit = new BlockHitResult(Vec3.atCenterOf(pos), face, pos, false);
+        stack.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, hit));
+        helper.assertTrue(stack.getCount() == left, "Wrong survival cost, remaining " + stack.getCount());
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void tankLayerCost(GameTestHelper helper) {
+        var block = PneumaticsBlocks.PRESSURIZED_TANK.get();
+        var base = place(helper, block);
+        // Clear the lamp post above the test pad.
+        for (var pos : BlockPos.betweenClosed(POS.above(), POS.offset(2, 2, 2)))
+            helper.setBlock(pos.immutable(), Blocks.AIR);
+        for (var pos : BlockPos.betweenClosed(POS, POS.offset(2, 0, 2)))
+            helper.setBlock(pos.immutable(), block);
+        helper.runAfterDelay(4, () -> {
+            expand(helper, block, base.getBlockPos(), Direction.UP, 11, 2);
+            helper.runAfterDelay(4, () -> {
+                helper.assertTrue(base.getGasHandler().getTankCapacity(0) == 18 * FluidTankBlockEntity.getCapacityMultiplier(),
+                    "3x3 layer did not form");
+                expand(helper, block, base.getBlockPos().above(), Direction.UP, 2, 0);
+                int placed = 0;
+                for (var pos : BlockPos.betweenClosed(POS.above(2), POS.offset(2, 2, 2)))
+                    if (helper.getBlockState(pos).is(block))
+                        placed++;
+                helper.assertTrue(placed == 2, "Short stack placed " + placed);
+                var blocked = POS.offset(2, 2, 2);
+                helper.setBlock(blocked, Blocks.STONE);
+                expand(helper, block, base.getBlockPos().offset(1, 1, 1), Direction.UP, 9, 3);
+                helper.assertTrue(helper.getBlockState(blocked).is(Blocks.STONE), "Replaced obstruction");
+                helper.succeed();
+            });
+        });
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void vesselLayerCost(GameTestHelper helper) {
+        var block = PneumaticsBlocks.PRESSURIZED_VESSEL.get();
+        var state = block.defaultBlockState().setValue(PressurizedVesselBlock.AXIS, Direction.Axis.X);
+        for (var pos : BlockPos.betweenClosed(POS, POS.offset(0, 1, 1)))
+            helper.setBlock(pos.immutable(), state);
+        helper.runAfterDelay(4, () -> {
+            var base = (PressurizedTankBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(POS));
+            expand(helper, block, base.getBlockPos(), Direction.EAST, 4, 0);
+            helper.runAfterDelay(4, () -> {
+                helper.assertTrue(base.getGasHandler().getTankCapacity(0) == 8 * FluidTankBlockEntity.getCapacityMultiplier(),
+                    "Horizontal layer did not form");
+                helper.succeed();
+            });
+        });
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void wrenchTanks(GameTestHelper helper) {
+        var player = helper.makeMockPlayer(GameType.CREATIVE);
+        player.setShiftKeyDown(true);
+        player.setItemInHand(InteractionHand.MAIN_HAND, AllItems.WRENCH.asStack());
+        for (var entry : List.of(PneumaticsBlocks.PRESSURIZED_TANK, PneumaticsBlocks.CREATIVE_GAS_TANK)) {
+            var tank = place(helper, entry.get());
+            var pos = tank.getBlockPos();
+            var hit = new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false);
+            player.getMainHandItem().useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, hit));
+            helper.assertTrue(helper.getBlockState(POS).isAir(), "Wrench did not remove " + entry.getId());
+        }
         helper.succeed();
     }
 }

@@ -1,6 +1,8 @@
 package com.blorbee.pneumatics.registry;
 
 import com.blorbee.pneumatics.content.tank.PressurizedTankBlock;
+import com.blorbee.pneumatics.content.tank.PressurizedTankItem;
+import com.blorbee.pneumatics.content.tank.PressurizedVesselBlock;
 import com.blorbee.pneumatics.data.PneumaticsBlockStates;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import net.minecraft.tags.BlockTags;
@@ -14,10 +16,10 @@ public final class PneumaticsBlocks {
         .block("pressurized_tank", properties -> new PressurizedTankBlock(properties, false))
         .initialProperties(() -> Blocks.IRON_BLOCK)
         .tag(BlockTags.MINEABLE_WITH_PICKAXE)
-        .properties(p -> p
-            .noOcclusion())
+        .properties(p -> p.noOcclusion())
         .blockstate(PneumaticsBlockStates::tank)
-        .simpleItem()
+        .item(PressurizedTankItem::new)
+        .build()
         .register();
 
     public static final BlockEntry<PressurizedTankBlock> CREATIVE_GAS_TANK = getRegistrate()
@@ -30,6 +32,16 @@ public final class PneumaticsBlocks {
         .blockstate(PneumaticsBlockStates::tank)
         .item()
         .properties(properties -> properties.rarity(Rarity.EPIC))
+        .build()
+        .register();
+
+    public static final BlockEntry<PressurizedVesselBlock> PRESSURIZED_VESSEL = getRegistrate()
+        .block("pressurized_vessel", PressurizedVesselBlock::new)
+        .initialProperties(() -> Blocks.IRON_BLOCK)
+        .properties(p -> p.noOcclusion())
+        .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+        .blockstate(PneumaticsBlockStates::vessel)
+        .item(PressurizedTankItem::new)
         .build()
         .register();
 

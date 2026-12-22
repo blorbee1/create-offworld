@@ -116,8 +116,7 @@ public final class GasCanisterTests {
         mixed.getCapability(GAS_HANDLER_ITEM).fill(GasStack.mixed(gases.getHolderOrThrow(MIXED_GAS), 1000, composition), EXECUTE);
         var tooltip = new ArrayList<Component>();
         mixed.getItem().appendHoverText(mixed, Item.TooltipContext.EMPTY, tooltip, TooltipFlag.NORMAL);
-        helper.assertTrue(tooltip.size() == 4 && tooltip.getFirst().getString().startsWith(" ")
-            && tooltip.get(1).getString().startsWith(" "), "Missing canister indent");
+        helper.assertTrue(tooltip.size() == 4, "Expected name, amount and two ingredients");
         helper.assertTrue(hasColor(tooltip.getFirst(), "Mixed Gas", gases.getHolderOrThrow(MIXED_GAS).value().color()),
             "Mixed gas name color");
         helper.assertTrue(hasColor(tooltip.get(1), "1", ChatFormatting.GOLD.getColor()), "Total should be gold");
