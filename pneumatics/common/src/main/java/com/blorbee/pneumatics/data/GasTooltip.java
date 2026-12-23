@@ -15,18 +15,21 @@ import java.util.function.Consumer;
 import java.util.function.ObjIntConsumer;
 
 public class GasTooltip {
-    public static void goggles(GasStack gas, int capacity, ObjIntConsumer<LangBuilder> line) {
+    public static void goggles(GasStack gas, int capacity, double pressure, ObjIntConsumer<LangBuilder> line) {
         line.accept(PneumaticsLang.translate("gui.goggles.gas_container"), 0);
         if (gas.isEmpty()) {
             line.accept(CreateLang.translate("gui.goggles.fluid_container.capacity")
                 .add(amount(capacity).style(ChatFormatting.GOLD))
                 .style(ChatFormatting.GRAY), 1);
-            return;
+        } else {
+            line.accept(name(gas), 1);
+            line.accept(fill(gas, capacity), 1);
+            ingredients(gas, ingredient -> line.accept(ingredient, 2));
         }
 
-        line.accept(name(gas), 1);
-        line.accept(fill(gas, capacity), 1);
-        ingredients(gas, ingredient -> line.accept(ingredient, 2));
+        line.accept(PneumaticsLang.translate("gui.goggles.pressure")
+            .add(CreateLang.number(pressure).add(PneumaticsLang.translate("generic.unit.pressure")).style(ChatFormatting.GOLD))
+            .style(ChatFormatting.GRAY), 1);
     }
 
     private static LangBuilder amount(int value) {

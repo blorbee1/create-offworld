@@ -42,6 +42,8 @@ public final class PneumaticsCreativeTab {
                 output.accept(PneumaticsItems.GAS_CANISTER.asStack());
                 output.accept(PneumaticsBlocks.PRESSURIZED_TANK.asStack());
                 output.accept(PneumaticsBlocks.PRESSURIZED_VESSEL.asStack());
+                output.accept(PneumaticsBlocks.PRESSURIZED_PIPE.asStack());
+                output.accept(PneumaticsBlocks.PRESSURIZED_PUMP.asStack());
                 output.accept(PneumaticsBlocks.CREATIVE_GAS_TANK.asStack());
             })
             .build();

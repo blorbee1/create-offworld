@@ -1,6 +1,8 @@
 package com.blorbee.pneumatics.data;
 
 import com.blorbee.pneumatics.Pneumatics;
+import com.blorbee.pneumatics.content.pipe.PressurizedPipeBlock;
+import com.blorbee.pneumatics.content.pipe.PressurizedPumpBlock;
 import com.blorbee.pneumatics.content.tank.PressurizedTankBlock;
 import com.blorbee.pneumatics.content.tank.PressurizedVesselBlock;
 import com.tterrag.registrate.providers.DataGenContext;
@@ -15,6 +17,44 @@ import net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 
 public final class PneumaticsBlockStates {
+    private static BlockModelBuilder metal(RegistrateBlockstateProvider provider, String name) {
+        return provider.models().withExistingParent(name, ResourceLocation.withDefaultNamespace("block/block"))
+            .texture("iron", "minecraft:block/iron_block")
+            .texture("seal", "minecraft:block/gray_concrete")
+            .texture("output", "minecraft:block/cyan_concrete")
+            .texture("particle", "#iron");
+    }
+
+    public static void pipe(DataGenContext<Block, PressurizedPipeBlock> ctx, RegistrateBlockstateProvider provider) {
+        BlockModelBuilder item = metal(provider, ctx.getName());
+        item.element().from(4, 4, 0).to(12, 12, 16).textureAll("#iron").end();
+        item.element().from(3, 3, 6).to(13, 13, 10).textureAll("#seal").end();
+
+        MultiPartBlockStateBuilder builder = provider.getMultipartBuilder(ctx.getEntry());
+
+        BlockModelBuilder core = metal(provider, "block/pipe/core");
+        core.element().from(4, 4, 4).to(12, 12, 12).textureAll("#seal").end();
+        builder.part().modelFile(core).addModel().end();
+
+        BlockModelBuilder arm = metal(provider, "block/pipe/arm");
+        arm.element().from(4, 4, 0).to(12, 12, 4).textureAll("#iron").end();
+
+        for (Direction side : Direction.values()) {
+            builder.part().modelFile(arm)
+                .rotationX(side == Direction.UP ? 270 : side == Direction.DOWN ? 90 : 0)
+                .rotationY(side.getAxis().isVertical() ? 0 : ((int) side.toYRot() + 180) % 360)
+                .addModel().condition(PipeBlock.PROPERTY_BY_DIRECTION.get(side), true).end();
+        }
+    }
+
+    public static void pump(DataGenContext<Block, PressurizedPumpBlock> ctx, RegistrateBlockstateProvider provider) {
+        BlockModelBuilder model = metal(provider, ctx.getName());
+        model.element().from(4, 0, 4).to(12, 16, 12).textureAll("#iron").end();
+        model.element().from(3, 13, 3).to(13, 16, 13).textureAll("#output").end();
+        model.element().from(3, 0, 3).to(13, 3, 13).textureAll("#seal").end();
+        provider.directionalBlock(ctx.getEntry(), model);
+    }
+
     public static void tank(DataGenContext<Block, PressurizedTankBlock> ctx, RegistrateBlockstateProvider provider) {
         ResourceLocation texture = provider.blockTexture(ctx.getEntry());
         ModelFile model = frame(ctx.getName(), provider, texture);

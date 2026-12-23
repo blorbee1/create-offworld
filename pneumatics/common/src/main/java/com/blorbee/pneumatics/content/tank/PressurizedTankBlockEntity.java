@@ -166,7 +166,7 @@ public class PressurizedTankBlockEntity extends SyncedBlockEntity implements IHa
         if (creative)
             return false;
 
-        GasTooltip.goggles(storage.getGasInTank(0), storage.getTankCapacity(0), (line, indent) -> line.forGoggles(tooltip, indent));
+        GasTooltip.goggles(storage.getGasInTank(0), storage.getTankCapacity(0), getPressure(), (line, indent) -> line.forGoggles(tooltip, indent));
         return true;
     }
 

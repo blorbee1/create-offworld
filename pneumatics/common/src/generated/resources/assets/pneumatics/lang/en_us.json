@@ -1,5 +1,7 @@
 {
   "block.pneumatics.creative_gas_tank": "Creative Gas Tank",
+  "block.pneumatics.pressurized_pipe": "Pressurized Pipe",
+  "block.pneumatics.pressurized_pump": "Pressurized Pump",
   "block.pneumatics.pressurized_tank": "Pressurized Tank",
   "block.pneumatics.pressurized_vessel": "Pressurized Vessel",
   "block.pneumatics.pressurized_vessel.tooltip.summary": "A _horizontal_ pressurized tank",
@@ -13,5 +15,7 @@
   "itemGroup.pneumatics": "Create Pneumatics",
   "itemGroup.section.pneumatics": "Pneumatics",
   "pneumatics.canister.empty": "Empty",
-  "pneumatics.gui.goggles.gas_container": "Gas Container Info:"
+  "pneumatics.generic.unit.pressure": " PU",
+  "pneumatics.gui.goggles.gas_container": "Gas Container Info:",
+  "pneumatics.gui.goggles.pressure": "Pressure: "
 }

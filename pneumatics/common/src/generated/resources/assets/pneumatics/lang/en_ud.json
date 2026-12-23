@@ -1,5 +1,7 @@
 {
   "block.pneumatics.creative_gas_tank": "ʞuɐ⟘ sɐ⅁ ǝʌıʇɐǝɹƆ",
+  "block.pneumatics.pressurized_pipe": "ǝdıԀ pǝzıɹnssǝɹԀ",
+  "block.pneumatics.pressurized_pump": "dɯnԀ pǝzıɹnssǝɹԀ",
   "block.pneumatics.pressurized_tank": "ʞuɐ⟘ pǝzıɹnssǝɹԀ",
   "block.pneumatics.pressurized_vessel": "ןǝssǝΛ pǝzıɹnssǝɹԀ",
   "block.pneumatics.pressurized_vessel.tooltip.summary": "ʞuɐʇ pǝzıɹnssǝɹd ‾ןɐʇuozıɹoɥ‾ Ɐ",
@@ -13,5 +15,7 @@
   "itemGroup.pneumatics": "sɔıʇɐɯnǝuԀ ǝʇɐǝɹƆ",
   "itemGroup.section.pneumatics": "sɔıʇɐɯnǝuԀ",
   "pneumatics.canister.empty": "ʎʇdɯƎ",
-  "pneumatics.gui.goggles.gas_container": ":oɟuI ɹǝuıɐʇuoƆ sɐ⅁"
+  "pneumatics.generic.unit.pressure": "∩Ԁ ",
+  "pneumatics.gui.goggles.gas_container": ":oɟuI ɹǝuıɐʇuoƆ sɐ⅁",
+  "pneumatics.gui.goggles.pressure": " :ǝɹnssǝɹԀ"
 }
