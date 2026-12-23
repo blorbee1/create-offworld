@@ -10,6 +10,6 @@ pluginManagement {
 
 rootProject.name = 'create_offworld'
 include 'offworld-bundled'
-['pneumatics', 'offworld', 'cosmos'].each {
+['atmos', 'offworld', 'cosmos'].each {
     include "$it:common", "$it:neoforge"
 }

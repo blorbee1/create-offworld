@@ -1,9 +1,0 @@
-{
-    "itemGroup.pneumatics": "Create Pneumatics",
-    "itemGroup.section.pneumatics": "Pneumatics",
-    "pneumatics.canister.empty": "Empty",
-    "pneumatics.gui.goggles.gas_container": "Gas Container Info:",
-    "pneumatics.gui.goggles.pressure": "Pressure: ",
-    "pneumatics.generic.unit.pressure": " PU",
-    "block.pneumatics.pressurized_vessel.tooltip.summary": "A _horizontal_ pressurized tank"
-}

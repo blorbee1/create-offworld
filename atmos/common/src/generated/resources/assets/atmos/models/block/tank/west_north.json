@@ -1,0 +1,77 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#frame",
+          "uv": [
+            0.1,
+            6.0,
+            0.9,
+            10.0
+          ]
+        },
+        "east": {
+          "texture": "#frame",
+          "uv": [
+            0.1,
+            6.0,
+            0.9,
+            10.0
+          ]
+        },
+        "north": {
+          "texture": "#frame",
+          "uv": [
+            0.1,
+            6.0,
+            0.9,
+            10.0
+          ]
+        },
+        "south": {
+          "texture": "#frame",
+          "uv": [
+            0.1,
+            6.0,
+            0.9,
+            10.0
+          ]
+        },
+        "up": {
+          "texture": "#frame",
+          "uv": [
+            0.1,
+            6.0,
+            0.9,
+            10.0
+          ]
+        },
+        "west": {
+          "texture": "#frame",
+          "uv": [
+            0.1,
+            6.0,
+            0.9,
+            10.0
+          ]
+        }
+      },
+      "from": [
+        0.01,
+        0,
+        0.01
+      ],
+      "to": [
+        1.99,
+        16,
+        1.99
+      ]
+    }
+  ],
+  "textures": {
+    "frame": "atmos:block/pressurized_tank",
+    "particle": "#frame"
+  }
+}

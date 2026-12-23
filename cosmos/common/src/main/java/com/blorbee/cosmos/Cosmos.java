@@ -1,7 +1,7 @@
 package com.blorbee.cosmos;
 
 import com.blorbee.cosmos.data.CosmosLang;
-import com.blorbee.pneumatics.registry.PneumaticsCreativeTab;
+import com.blorbee.atmos.registry.AtmosCreativeTab;
 import com.mojang.logging.LogUtils;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.simibubi.create.foundation.item.ItemDescription;
@@ -16,14 +16,14 @@ import net.minecraft.world.item.CreativeModeTab;
 import org.slf4j.Logger;
 
 public final class Cosmos {
-    public static final String MOD_ID = "offworld_cosmos";
+    public static final String MOD_ID = "cosmos";
     public static final Logger LOGGER = LogUtils.getLogger();
 
     private static final NonNullSupplier<CreateRegistrate> REGISTRATE = NonNullSupplier.lazy(() ->
         CreateRegistrate.create(MOD_ID).defaultCreativeTab((ResourceKey<CreativeModeTab>) null));
 
     public static void init() {
-        PneumaticsCreativeTab.registerSection(PneumaticsCreativeTab.Order.COSMOS, MOD_ID, CosmosLang.section(),
+        AtmosCreativeTab.registerSection(AtmosCreativeTab.Order.COSMOS, MOD_ID, CosmosLang.section(),
             0xAA000000, 0xFFFFE68A, 0xFFD9A34F);
 
         getRegistrate().addDataGenerator(ProviderType.LANG, CosmosLang::registrateLang);

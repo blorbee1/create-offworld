@@ -1,0 +1,196 @@
+{
+  "variants": {
+    "axis_along_first=false,facing=down,open=false,waterlogged=false": {
+      "model": "atmos:block/pressurized_valve",
+      "x": 90,
+      "y": 90
+    },
+    "axis_along_first=false,facing=down,open=false,waterlogged=true": {
+      "model": "atmos:block/pressurized_valve",
+      "x": 90,
+      "y": 90
+    },
+    "axis_along_first=false,facing=down,open=true,waterlogged=false": {
+      "model": "atmos:block/pressurized_valve_open",
+      "x": 90,
+      "y": 90
+    },
+    "axis_along_first=false,facing=down,open=true,waterlogged=true": {
+      "model": "atmos:block/pressurized_valve_open",
+      "x": 90,
+      "y": 90
+    },
+    "axis_along_first=false,facing=east,open=false,waterlogged=false": {
+      "model": "atmos:block/pressurized_valve"
+    },
+    "axis_along_first=false,facing=east,open=false,waterlogged=true": {
+      "model": "atmos:block/pressurized_valve"
+    },
+    "axis_along_first=false,facing=east,open=true,waterlogged=false": {
+      "model": "atmos:block/pressurized_valve_open"
+    },
+    "axis_along_first=false,facing=east,open=true,waterlogged=true": {
+      "model": "atmos:block/pressurized_valve_open"
+    },
+    "axis_along_first=false,facing=north,open=false,waterlogged=false": {
+      "model": "atmos:block/pressurized_valve",
+      "x": 90,
+      "y": 90
+    },
+    "axis_along_first=false,facing=north,open=false,waterlogged=true": {
+      "model": "atmos:block/pressurized_valve",
+      "x": 90,
+      "y": 90
+    },
+    "axis_along_first=false,facing=north,open=true,waterlogged=false": {
+      "model": "atmos:block/pressurized_valve_open",
+      "x": 90,
+      "y": 90
+    },
+    "axis_along_first=false,facing=north,open=true,waterlogged=true": {
+      "model": "atmos:block/pressurized_valve_open",
+      "x": 90,
+      "y": 90
+    },
+    "axis_along_first=false,facing=south,open=false,waterlogged=false": {
+      "model": "atmos:block/pressurized_valve",
+      "x": 90,
+      "y": 90
+    },
+    "axis_along_first=false,facing=south,open=false,waterlogged=true": {
+      "model": "atmos:block/pressurized_valve",
+      "x": 90,
+      "y": 90
+    },
+    "axis_along_first=false,facing=south,open=true,waterlogged=false": {
+      "model": "atmos:block/pressurized_valve_open",
+      "x": 90,
+      "y": 90
+    },
+    "axis_along_first=false,facing=south,open=true,waterlogged=true": {
+      "model": "atmos:block/pressurized_valve_open",
+      "x": 90,
+      "y": 90
+    },
+    "axis_along_first=false,facing=up,open=false,waterlogged=false": {
+      "model": "atmos:block/pressurized_valve",
+      "x": 90,
+      "y": 90
+    },
+    "axis_along_first=false,facing=up,open=false,waterlogged=true": {
+      "model": "atmos:block/pressurized_valve",
+      "x": 90,
+      "y": 90
+    },
+    "axis_along_first=false,facing=up,open=true,waterlogged=false": {
+      "model": "atmos:block/pressurized_valve_open",
+      "x": 90,
+      "y": 90
+    },
+    "axis_along_first=false,facing=up,open=true,waterlogged=true": {
+      "model": "atmos:block/pressurized_valve_open",
+      "x": 90,
+      "y": 90
+    },
+    "axis_along_first=false,facing=west,open=false,waterlogged=false": {
+      "model": "atmos:block/pressurized_valve"
+    },
+    "axis_along_first=false,facing=west,open=false,waterlogged=true": {
+      "model": "atmos:block/pressurized_valve"
+    },
+    "axis_along_first=false,facing=west,open=true,waterlogged=false": {
+      "model": "atmos:block/pressurized_valve_open"
+    },
+    "axis_along_first=false,facing=west,open=true,waterlogged=true": {
+      "model": "atmos:block/pressurized_valve_open"
+    },
+    "axis_along_first=true,facing=down,open=false,waterlogged=false": {
+      "model": "atmos:block/pressurized_valve",
+      "x": 90
+    },
+    "axis_along_first=true,facing=down,open=false,waterlogged=true": {
+      "model": "atmos:block/pressurized_valve",
+      "x": 90
+    },
+    "axis_along_first=true,facing=down,open=true,waterlogged=false": {
+      "model": "atmos:block/pressurized_valve_open",
+      "x": 90
+    },
+    "axis_along_first=true,facing=down,open=true,waterlogged=true": {
+      "model": "atmos:block/pressurized_valve_open",
+      "x": 90
+    },
+    "axis_along_first=true,facing=east,open=false,waterlogged=false": {
+      "model": "atmos:block/pressurized_valve",
+      "x": 90
+    },
+    "axis_along_first=true,facing=east,open=false,waterlogged=true": {
+      "model": "atmos:block/pressurized_valve",
+      "x": 90
+    },
+    "axis_along_first=true,facing=east,open=true,waterlogged=false": {
+      "model": "atmos:block/pressurized_valve_open",
+      "x": 90
+    },
+    "axis_along_first=true,facing=east,open=true,waterlogged=true": {
+      "model": "atmos:block/pressurized_valve_open",
+      "x": 90
+    },
+    "axis_along_first=true,facing=north,open=false,waterlogged=false": {
+      "model": "atmos:block/pressurized_valve"
+    },
+    "axis_along_first=true,facing=north,open=false,waterlogged=true": {
+      "model": "atmos:block/pressurized_valve"
+    },
+    "axis_along_first=true,facing=north,open=true,waterlogged=false": {
+      "model": "atmos:block/pressurized_valve_open"
+    },
+    "axis_along_first=true,facing=north,open=true,waterlogged=true": {
+      "model": "atmos:block/pressurized_valve_open"
+    },
+    "axis_along_first=true,facing=south,open=false,waterlogged=false": {
+      "model": "atmos:block/pressurized_valve"
+    },
+    "axis_along_first=true,facing=south,open=false,waterlogged=true": {
+      "model": "atmos:block/pressurized_valve"
+    },
+    "axis_along_first=true,facing=south,open=true,waterlogged=false": {
+      "model": "atmos:block/pressurized_valve_open"
+    },
+    "axis_along_first=true,facing=south,open=true,waterlogged=true": {
+      "model": "atmos:block/pressurized_valve_open"
+    },
+    "axis_along_first=true,facing=up,open=false,waterlogged=false": {
+      "model": "atmos:block/pressurized_valve",
+      "x": 90
+    },
+    "axis_along_first=true,facing=up,open=false,waterlogged=true": {
+      "model": "atmos:block/pressurized_valve",
+      "x": 90
+    },
+    "axis_along_first=true,facing=up,open=true,waterlogged=false": {
+      "model": "atmos:block/pressurized_valve_open",
+      "x": 90
+    },
+    "axis_along_first=true,facing=up,open=true,waterlogged=true": {
+      "model": "atmos:block/pressurized_valve_open",
+      "x": 90
+    },
+    "axis_along_first=true,facing=west,open=false,waterlogged=false": {
+      "model": "atmos:block/pressurized_valve",
+      "x": 90
+    },
+    "axis_along_first=true,facing=west,open=false,waterlogged=true": {
+      "model": "atmos:block/pressurized_valve",
+      "x": 90
+    },
+    "axis_along_first=true,facing=west,open=true,waterlogged=false": {
+      "model": "atmos:block/pressurized_valve_open",
+      "x": 90
+    },
+    "axis_along_first=true,facing=west,open=true,waterlogged=true": {
+      "model": "atmos:block/pressurized_valve_open",
+      "x": 90
+    }
+  }
+}

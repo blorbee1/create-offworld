@@ -2,7 +2,7 @@ package com.blorbee.offworld;
 
 import com.blorbee.offworld.data.OffworldDatagen;
 import com.blorbee.offworld.data.OffworldLang;
-import com.blorbee.pneumatics.registry.PneumaticsCreativeTab;
+import com.blorbee.atmos.registry.AtmosCreativeTab;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Items;
@@ -24,7 +24,7 @@ public final class OffworldNeoForge {
     }
 
     private static void registerCreativeTabs(RegisterEvent event) {
-        event.register(Registries.CREATIVE_MODE_TAB, Offworld.id("main"), () -> PneumaticsCreativeTab.create(OffworldLang.itemGroup("")));
+        event.register(Registries.CREATIVE_MODE_TAB, Offworld.id("main"), () -> AtmosCreativeTab.create(OffworldLang.itemGroup("")));
 
         event.register(Registries.CREATIVE_MODE_TAB, Offworld.id("building_blocks"), () -> CreativeModeTab.builder()
             .title(OffworldLang.itemGroup(".building_blocks"))

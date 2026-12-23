@@ -1,0 +1,6 @@
+processTestResources {
+    from('../common/src/generated/resources/data/atmos/atmos/gas/oxygen.json') {
+        into 'data/testaddon/atmos/gas'
+        rename 'oxygen.json', 'trace.json'
+    }
+}

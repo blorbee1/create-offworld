@@ -6,7 +6,7 @@ All Rights Reserved
 Copyright (c) 2026 blorbee
 
 This license applies to any files under the following directories:
-- ./pneumatics/common/src/main/resources/assets/
+- ./atmos/common/src/main/resources/assets/
 - ./cosmos/common/src/main/resources/assets/
 - ./offworld/common/src/main/resources/assets/
 

@@ -1,0 +1,13 @@
+{
+    "required": true,
+    "package": "com.blorbee.atmos.mixin",
+    "compatibilityLevel": "JAVA_21",
+    "client": [
+        "CreativeModeInventoryScreenMixin",
+        "SpriteContentsMixin",
+        "SpriteContentsTickerMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    }
+}

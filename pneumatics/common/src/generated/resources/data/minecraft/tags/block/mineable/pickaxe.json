@@ -1,8 +1,0 @@
-{
-  "values": [
-    "pneumatics:pressurized_tank",
-    "pneumatics:pressurized_vessel",
-    "pneumatics:pressurized_pipe",
-    "pneumatics:pressurized_pump"
-  ]
-}

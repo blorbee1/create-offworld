@@ -1,0 +1,11 @@
+{
+  "values": [
+    "atmos:pressurized_tank",
+    "atmos:pressurized_vessel",
+    "atmos:pressurized_pipe",
+    "atmos:pressurized_pump",
+    "atmos:glass_pressurized_pipe",
+    "atmos:encased_pressurized_pipe",
+    "atmos:pressurized_valve"
+  ]
+}

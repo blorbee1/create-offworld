@@ -1,7 +1,7 @@
 package com.blorbee.offworld;
 
 import com.blorbee.offworld.data.OffworldLang;
-import com.blorbee.pneumatics.registry.PneumaticsCreativeTab;
+import com.blorbee.atmos.registry.AtmosCreativeTab;
 import com.mojang.logging.LogUtils;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.simibubi.create.foundation.item.ItemDescription;
@@ -23,7 +23,7 @@ public final class Offworld {
         CreateRegistrate.create(MOD_ID).defaultCreativeTab((ResourceKey<CreativeModeTab>) null));
 
     public static void init() {
-        PneumaticsCreativeTab.registerSection(PneumaticsCreativeTab.Order.OFFWORLD, MOD_ID, OffworldLang.section(),
+        AtmosCreativeTab.registerSection(AtmosCreativeTab.Order.OFFWORLD, MOD_ID, OffworldLang.section(),
             0xAA000000, 0xFFFFE68A, 0xFFD9A34F);
 
         getRegistrate().addDataGenerator(ProviderType.LANG, OffworldLang::registrateLang);

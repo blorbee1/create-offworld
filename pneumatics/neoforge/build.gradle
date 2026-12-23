@@ -1,6 +1,0 @@
-processTestResources {
-    from('../common/src/generated/resources/data/pneumatics/pneumatics/gas/oxygen.json') {
-        into 'data/testaddon/pneumatics/gas'
-        rename 'oxygen.json', 'trace.json'
-    }
-}

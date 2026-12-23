@@ -4,7 +4,7 @@ base.archivesName = 'offworld-bundled'
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 dependencies {
-    jarJar project(':pneumatics:neoforge')
+    jarJar project(':atmos:neoforge')
     jarJar project(':offworld:neoforge')
     jarJar project(':cosmos:neoforge')
 }

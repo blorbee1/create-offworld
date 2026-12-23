@@ -30,9 +30,9 @@ authors="blorbee"
     side="BOTH"
 
 [[dependencies.offworld]]
-    modId="pneumatics"
+    modId="atmos"
     type="required"
-    versionRange="${pneumatics_version_range}"
+    versionRange="${atmos_version_range}"
     ordering="AFTER"
     side="BOTH"
 

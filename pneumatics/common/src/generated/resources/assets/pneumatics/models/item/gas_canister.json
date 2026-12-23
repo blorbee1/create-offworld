@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "pneumatics:item/gas_canister",
-    "layer1": "pneumatics:item/gas_canister_window"
-  }
-}

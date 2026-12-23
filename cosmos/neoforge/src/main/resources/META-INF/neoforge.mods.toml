@@ -3,33 +3,33 @@ loaderVersion="${loader_version_range}"
 license="${mod_license}"
 
 [[mods]]
-modId="offworld_cosmos"
+modId="cosmos"
 version="${mod_version}"
 displayName="Create Cosmos"
 authors="blorbee"
 
-[[dependencies.offworld_cosmos]]
+[[dependencies.cosmos]]
     modId="minecraft"
     type="required"
     versionRange="${minecraft_version_range}"
     ordering="AFTER"
     side="BOTH"
 
-[[dependencies.offworld_cosmos]]
+[[dependencies.cosmos]]
     modId="neoforge"
     type="required"
     versionRange="${neo_version_range}"
     ordering="AFTER"
     side="BOTH"
 
-[[dependencies.offworld_cosmos]]
+[[dependencies.cosmos]]
     modId="create"
     type="required"
     versionRange="${create_version_range}"
     ordering="AFTER"
     side="BOTH"
 
-[[dependencies.offworld_cosmos]]
+[[dependencies.cosmos]]
     modId="offworld"
     type="required"
     versionRange="${offworld_version_range}"

@@ -5,7 +5,7 @@ plugins {
 }
 
 allprojects {
-    version = path.startsWith(':pneumatics:') ? pneumatics_version : offworld_version
+    version = path.startsWith(':atmos:') ? atmos_version : offworld_version
     group = 'com.blorbee'
 
     repositories {
@@ -20,7 +20,7 @@ allprojects {
 }
 
 def metadata = [mod_license: mod_license]
-['loader', 'minecraft', 'neo', 'create', 'sable', 'aeronautics', 'offworld', 'pneumatics'].each {
+['loader', 'minecraft', 'neo', 'create', 'sable', 'aeronautics', 'offworld', 'atmos'].each {
     def key = "${it}_version_range".toString()
     metadata[key] = property(key)
 }
@@ -37,7 +37,7 @@ subprojects {
     }
 }
 
-def modules = [pneumatics: 'pneumatics', offworld: 'offworld', cosmos: 'offworld_cosmos']
+def modules = [atmos: 'atmos', offworld: 'offworld', cosmos: 'cosmos']
 modules.each { name, id ->
     def common = project(":${name}:common")
     common.apply plugin: 'base'
@@ -70,7 +70,7 @@ modules.each { name, id ->
             implementation("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}")
 
             if (name == 'offworld' || name == 'cosmos')
-                implementation project(':pneumatics:neoforge')
+                implementation project(':atmos:neoforge')
             if (name == 'cosmos')
                 implementation project(':offworld:neoforge')
         }
@@ -90,10 +90,10 @@ modules.each { name, id ->
             }
 
             if (name != 'offworld') {
-                def standalone = name == 'pneumatics'
-                def label = standalone ? 'pneumatics' : 'offworld'
-                def title = standalone ? 'Pneumatics' : 'Offworld Bundled'
-                def targets = standalone ? [pneumatics: id] : modules
+                def standalone = name == 'atmos'
+                def label = standalone ? 'atmos' : 'offworld'
+                def title = standalone ? 'Atmos' : 'Offworld Bundled'
+                def targets = standalone ? [atmos: id] : modules
 
                 def testMods = targets.collect { key, namespace ->
                     def testMod = p.objects.newInstance(net.neoforged.moddevgradle.dsl.ModModel, namespace)
@@ -161,9 +161,9 @@ modules.each { name, id ->
 
 tasks.register('runAllTests') {
     group = 'verification'
-    description = 'Run project checks, standalone Pneumatics and combined GameTests.'
+    description = 'Run project checks, standalone Atmos and combined GameTests.'
     dependsOn subprojects.collect { it.tasks.matching { task -> task.name == 'check' } }
-    dependsOn ':pneumatics:neoforge:runPneumaticsGasTests', ':cosmos:neoforge:runOffworldGasTests'
+    dependsOn ':atmos:neoforge:runAtmosGasTests', ':cosmos:neoforge:runOffworldGasTests'
 }
 
 if (providers.gradleProperty('testBundle').isPresent()) {

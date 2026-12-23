@@ -1,0 +1,53 @@
+package com.blorbee.atmos.content.canister;
+
+import com.blorbee.atmos.api.gas.GasStack;
+import com.blorbee.atmos.api.storage.StoredGas;
+import com.blorbee.atmos.data.GasTooltip;
+import com.blorbee.atmos.registry.AtmosDataComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+
+import java.util.List;
+
+public class GasCanisterItem extends Item {
+    public static final int CAPACITY = 1000;
+
+    public GasCanisterItem(Properties properties) {
+        super(properties.stacksTo(1));
+    }
+
+    public static GasStack contents(ItemStack stack) {
+        StoredGas contents = stack.get(AtmosDataComponents.CANISTER_CONTENTS);
+        return contents == null ? GasStack.EMPTY : contents.gas();
+    }
+
+    public static int color(ItemStack stack, int layer) {
+        if (layer != 1)
+            return -1;
+
+        GasStack gas = contents(stack);
+        return gas.isEmpty() ? 0xFF43505A : 0xFF000000 | gas.getGasHolder().value().color();
+    }
+
+    @Override
+    public boolean isBarVisible(ItemStack stack) {
+        return stack.has(AtmosDataComponents.CANISTER_CONTENTS);
+    }
+
+    @Override
+    public int getBarWidth(ItemStack stack) {
+        return Math.round(13f * contents(stack).getAmount() / CAPACITY);
+    }
+
+    @Override
+    public int getBarColor(ItemStack stack) {
+        return color(stack, 1) & 0xFFFFFF;
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        GasTooltip.addContents(tooltip, contents(stack), CAPACITY);
+    }
+}

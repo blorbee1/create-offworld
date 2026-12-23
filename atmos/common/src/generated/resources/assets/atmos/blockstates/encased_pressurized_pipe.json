@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "atmos:block/encased_pressurized_pipe"
+    }
+  }
+}
