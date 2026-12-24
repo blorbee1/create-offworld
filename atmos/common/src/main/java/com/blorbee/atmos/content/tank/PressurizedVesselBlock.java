@@ -32,10 +32,10 @@ public class PressurizedVesselBlock extends PressurizedTankBlock {
         return defaultBlockState().setValue(AXIS, axis);
     }
 
-    @Override
-    public BlockState rotate(BlockState state, Rotation rotation) {
-        return rotation == Rotation.CLOCKWISE_90 || rotation == Rotation.COUNTERCLOCKWISE_90 ? state.cycle(AXIS) : state;
-    }
+//    @Override
+//    public BlockState rotate(BlockState state, Rotation rotation) {
+//        return rotation == Rotation.CLOCKWISE_90 || rotation == Rotation.COUNTERCLOCKWISE_90 ? state.cycle(AXIS) : state;
+//    }
 
     @Override
     public BlockState getRotatedBlockState(BlockState state, Direction face) {

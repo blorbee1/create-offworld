@@ -1,0 +1,170 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "0": "atmos:block/pressurized_pipe",
+    "particle": "atmos:block/particle/pressurized_pipe"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        2,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.25,
+            5.5,
+            4.75,
+            8.0
+          ],
+          "texture": "#0",
+          "rotation": 90
+        },
+        "east": {
+          "uv": [
+            5.25,
+            5.5,
+            4.75,
+            8.0
+          ],
+          "texture": "#0",
+          "rotation": 90
+        },
+        "south": {
+          "uv": [
+            5.25,
+            5.5,
+            4.75,
+            8.0
+          ],
+          "texture": "#0",
+          "rotation": 90
+        },
+        "west": {
+          "uv": [
+            5.25,
+            5.5,
+            4.75,
+            8.0
+          ],
+          "texture": "#0",
+          "rotation": 90
+        },
+        "down": {
+          "uv": [
+            5.5,
+            5.5,
+            8.0,
+            8.0
+          ],
+          "texture": "#0",
+          "rotation": 270,
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        2,
+        3
+      ],
+      "to": [
+        4,
+        2,
+        13
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            5.5,
+            7.75,
+            8.0,
+            8.0
+          ],
+          "texture": "#0",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "from": [
+        12,
+        2,
+        3
+      ],
+      "to": [
+        13,
+        2,
+        13
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            5.5,
+            5.5,
+            8.0,
+            5.75
+          ],
+          "texture": "#0",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        2,
+        3
+      ],
+      "to": [
+        12,
+        2,
+        4
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            5.5,
+            5.75,
+            5.75,
+            7.75
+          ],
+          "texture": "#0",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        2,
+        12
+      ],
+      "to": [
+        12,
+        2,
+        13
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            7.75,
+            5.75,
+            8.0,
+            7.75
+          ],
+          "texture": "#0",
+          "rotation": 90
+        }
+      }
+    }
+  ]
+}

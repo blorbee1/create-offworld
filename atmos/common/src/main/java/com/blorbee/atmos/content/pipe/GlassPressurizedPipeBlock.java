@@ -39,7 +39,7 @@ public class GlassPressurizedPipeBlock extends PressurizedPipeBlock implements I
     }
 
     @Override
-    boolean isOpenAt(BlockState state, Direction side) {
+    public boolean isOpenAt(BlockState state, Direction side) {
         return axis(state) == side.getAxis();
     }
 

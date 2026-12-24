@@ -1,7 +1,9 @@
 package com.blorbee.atmos;
 
-import com.blorbee.atmos.api.gas.Gas;
 import com.blorbee.atmos.api.AtmosCapabilities;
+import com.blorbee.atmos.api.gas.Gas;
+import com.blorbee.atmos.registry.AtmosPartialModels;
+import com.blorbee.atmos.client.PressurizedPipeModel;
 import com.blorbee.atmos.content.pipe.GasPipeFlows;
 import com.blorbee.atmos.data.AtmosDatagen;
 import com.blorbee.atmos.data.AtmosLang;
@@ -17,6 +19,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.ModList;
+import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.registries.DataPackRegistryEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
@@ -32,6 +35,7 @@ public final class AtmosNeoForge {
         modEventBus.addListener(EventPriority.HIGHEST, AtmosDatagen::gatherDataHighPriority);
 
         NeoForge.EVENT_BUS.addListener(AtmosNeoForge::finishPipeTick);
+
         Atmos.init();
 
         Atmos.LOGGER.info("Registered {} {}", Atmos.MOD_ID, modContainer.getModInfo().getVersion());

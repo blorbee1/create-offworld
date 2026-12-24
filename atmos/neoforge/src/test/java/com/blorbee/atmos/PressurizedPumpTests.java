@@ -4,6 +4,8 @@ import com.blorbee.atmos.api.gas.GasStack;
 import com.blorbee.atmos.api.storage.IGasHandler;
 import com.blorbee.atmos.content.pipe.EncasedPressurizedPipeBlock;
 import com.blorbee.atmos.content.pipe.GasPipeFlows;
+import com.blorbee.atmos.content.pipe.GlassPressurizedPipeBlock;
+import com.blorbee.atmos.content.pipe.PressurizedPipeBlock;
 import com.blorbee.atmos.content.pipe.PressurizedPumpBlock;
 import com.blorbee.atmos.content.pipe.PressurizedPumpBlockEntity;
 import com.blorbee.atmos.content.pipe.PressurizedValveBlock;
@@ -311,6 +313,36 @@ public class PressurizedPumpTests {
         helper.setBlock(BASE.east(), pipe);
         helper.assertTrue(helper.getBlockState(BASE) == encased && !helper.getBlockState(BASE.east()).getValue(PipeBlock.WEST),
             "Encasing did not freeze the connection mask, casing " + helper.getBlockState(BASE) + ", neighbor " + helper.getBlockState(BASE.east()));
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void glassJunctionConnections(GameTestHelper helper) {
+        BlockPos junction = BASE.above();
+        BlockState pipe = AtmosBlocks.PRESSURIZED_PIPE.getDefaultState();
+        helper.setBlock(junction, pipe);
+        helper.setBlock(junction.west(), pipe);
+        helper.setBlock(junction.east(), pipe);
+        helper.setBlock(BASE, pipe);
+        Player player = helper.makeMockPlayer(GameType.CREATIVE);
+        player.setItemInHand(InteractionHand.MAIN_HAND, AllItems.WRENCH.asStack());
+        BlockPos pos = helper.absolutePos(junction);
+        for (Direction select : new Direction[]{Direction.DOWN, Direction.EAST}) {
+            Vec3 hitPoint = Vec3.atCenterOf(pos).relative(select, .25).relative(Direction.NORTH, .25);
+            BlockHitResult hit = new BlockHitResult(hitPoint, Direction.NORTH, pos, false);
+            UseOnContext context = new UseOnContext(player, InteractionHand.MAIN_HAND, hit);
+            player.getMainHandItem().useOn(context);
+            BlockState glass = helper.getBlockState(junction);
+            helper.assertTrue(glass.getBlock() instanceof GlassPressurizedPipeBlock, "Window replacement failed");
+            for (Direction side : new Direction[]{Direction.WEST, Direction.EAST, Direction.DOWN}) {
+                BlockState neighbor = helper.getBlockState(junction.relative(side));
+                helper.assertTrue(neighbor.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(side.getOpposite())),
+                    "A straight pipe must retain its open end");
+                helper.assertTrue(((PressurizedPipeBlock) glass.getBlock()).isOpenAt(glass, side) == (side.getAxis() == select.getAxis()),
+                    "Glass pipe incorrectly joined on " + side);
+            }
+            player.getMainHandItem().useOn(context);
+        }
         helper.succeed();
     }
 

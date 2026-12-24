@@ -2,54 +2,2234 @@
   "multipart": [
     {
       "apply": {
-        "model": "atmos:block/tank/down"
+        "model": "atmos:block/pressurized_tank/block_single"
       },
       "when": {
-        "down": "false"
-      }
-    },
-    {
-      "apply": {
-        "model": "atmos:block/tank/up"
-      },
-      "when": {
-        "up": "false"
-      }
-    },
-    {
-      "apply": {
-        "model": "atmos:block/tank/west_north"
-      },
-      "when": {
+        "down": "false",
+        "east": "false",
         "north": "false",
-        "west": "false"
-      }
-    },
-    {
-      "apply": {
-        "model": "atmos:block/tank/west_south"
-      },
-      "when": {
         "south": "false",
+        "up": "false",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/block_single_window"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/single_0_plain"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "up": "false",
+        "west": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/single_0_window"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "up": "false",
+        "west": "true",
+        "wide": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/single_0_plain"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "up": "false",
+        "west": "true",
+        "wide": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/single_1_plain"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "false",
+        "up": "false",
+        "west": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/single_1_window"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "false",
+        "up": "false",
+        "west": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/single_2_plain"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "false",
+        "up": "false",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/single_2_window"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "false",
+        "up": "false",
+        "west": "false",
+        "wide": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/single_2_plain"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "false",
+        "up": "false",
+        "west": "false",
+        "wide": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/single_0_plain"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/single_0_window"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "wide": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/single_0_plain"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "wide": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/single_1_plain"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "up": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/single_1_window"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "up": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/single_2_plain"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/single_2_window"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "wide": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/single_2_plain"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "wide": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/single_0_plain",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/single_0_window",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "wide": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/single_0_plain",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "wide": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/single_1_plain",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "south": "false",
+        "up": "false",
+        "west": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/single_1_window",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "south": "false",
+        "up": "false",
+        "west": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/single_2_plain",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "south": "false",
+        "up": "false",
+        "west": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/single_2_window",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "south": "false",
+        "up": "false",
+        "west": "true",
+        "wide": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/single_2_plain",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "south": "false",
+        "up": "false",
+        "west": "true",
+        "wide": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/single_0_plain",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/single_0_window",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "west": "false",
+        "wide": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/single_0_plain",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "west": "false",
+        "wide": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/single_1_plain",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "north": "true",
+        "south": "true",
+        "up": "false",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/single_1_window",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "north": "true",
+        "south": "true",
+        "up": "false",
+        "west": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/single_2_plain",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/single_2_window",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "wide": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/single_2_plain",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "wide": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/block_top"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/block_top_window"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/top_0_plain"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "false",
+        "up": "false",
+        "west": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/top_0_window"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "false",
+        "up": "false",
+        "west": "true",
+        "wide": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/top_0_plain"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "false",
+        "up": "false",
+        "west": "true",
+        "wide": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/top_1_plain"
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "north": "false",
+        "up": "false",
+        "west": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/top_1_window"
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "north": "false",
+        "up": "false",
+        "west": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/top_2_plain"
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "north": "false",
+        "up": "false",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/top_2_window"
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "north": "false",
+        "up": "false",
+        "west": "false",
+        "wide": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/top_2_plain"
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "north": "false",
+        "up": "false",
+        "west": "false",
+        "wide": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/top_0_plain"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/top_0_window"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "wide": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/top_0_plain"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "wide": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/top_1_plain"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "up": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/top_1_window"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "up": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/top_2_plain"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/top_2_window"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "wide": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/top_2_plain"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "wide": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/top_0_plain",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/top_0_window",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "wide": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/top_0_plain",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "wide": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/top_1_plain",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "south": "false",
+        "up": "false",
+        "west": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/top_1_window",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "south": "false",
+        "up": "false",
+        "west": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/top_2_plain",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "south": "false",
+        "up": "false",
+        "west": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/top_2_window",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "south": "false",
+        "up": "false",
+        "west": "true",
+        "wide": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/top_2_plain",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "south": "false",
+        "up": "false",
+        "west": "true",
+        "wide": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/top_0_plain",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/top_0_window",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "west": "false",
+        "wide": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/top_0_plain",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "west": "false",
+        "wide": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/top_1_plain",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "north": "true",
+        "south": "true",
+        "up": "false",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/top_1_window",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "north": "true",
+        "south": "true",
+        "up": "false",
+        "west": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/top_2_plain",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/top_2_window",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "wide": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/top_2_plain",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "wide": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/block_middle"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "true",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/block_middle_window"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "true",
+        "west": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/middle_0_plain"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "false",
+        "up": "true",
+        "west": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/middle_0_window"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "false",
+        "up": "true",
+        "west": "true",
+        "wide": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/middle_0_plain"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "false",
+        "up": "true",
+        "west": "true",
+        "wide": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/middle_1_plain"
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "north": "false",
+        "up": "true",
+        "west": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/middle_1_window"
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "north": "false",
+        "up": "true",
+        "west": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/middle_2_plain"
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "north": "false",
+        "up": "true",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/middle_2_window"
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "north": "false",
+        "up": "true",
+        "west": "false",
+        "wide": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/middle_2_plain"
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "north": "false",
+        "up": "true",
+        "west": "false",
+        "wide": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/middle_0_plain"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "up": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/middle_0_window"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "up": "true",
+        "wide": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/middle_0_plain"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "up": "true",
+        "wide": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/middle_1_plain"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "up": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/middle_1_window"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "up": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/middle_2_plain"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "up": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/middle_2_window"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "up": "true",
+        "wide": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/middle_2_plain"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "up": "true",
+        "wide": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/middle_0_plain",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "south": "false",
+        "up": "true",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/middle_0_window",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "south": "false",
+        "up": "true",
+        "west": "false",
+        "wide": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/middle_0_plain",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "south": "false",
+        "up": "true",
+        "west": "false",
+        "wide": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/middle_1_plain",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "south": "false",
+        "up": "true",
+        "west": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/middle_1_window",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "south": "false",
+        "up": "true",
+        "west": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/middle_2_plain",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "south": "false",
+        "up": "true",
+        "west": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/middle_2_window",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "south": "false",
+        "up": "true",
+        "west": "true",
+        "wide": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/middle_2_plain",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "south": "false",
+        "up": "true",
+        "west": "true",
+        "wide": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/middle_0_plain",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "north": "false",
+        "south": "true",
+        "up": "true",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/middle_0_window",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "north": "false",
+        "south": "true",
+        "up": "true",
+        "west": "false",
+        "wide": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/middle_0_plain",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "north": "false",
+        "south": "true",
+        "up": "true",
+        "west": "false",
+        "wide": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/middle_1_plain",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "north": "true",
+        "south": "true",
+        "up": "true",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/middle_1_window",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "north": "true",
+        "south": "true",
+        "up": "true",
+        "west": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/middle_2_plain",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "north": "true",
+        "south": "false",
+        "up": "true",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/middle_2_window",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "north": "true",
+        "south": "false",
+        "up": "true",
+        "west": "false",
+        "wide": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/middle_2_plain",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "north": "true",
+        "south": "false",
+        "up": "true",
+        "west": "false",
+        "wide": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/block_bottom"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "true",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/block_bottom_window"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "true",
+        "west": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/bottom_0_plain"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "up": "true",
+        "west": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/bottom_0_window"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "up": "true",
+        "west": "true",
+        "wide": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/bottom_0_plain"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "up": "true",
+        "west": "true",
+        "wide": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/bottom_1_plain"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "false",
+        "up": "true",
+        "west": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/bottom_1_window"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "false",
+        "up": "true",
+        "west": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/bottom_2_plain"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "false",
+        "up": "true",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/bottom_2_window"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "false",
+        "up": "true",
+        "west": "false",
+        "wide": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/bottom_2_plain"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "false",
+        "up": "true",
+        "west": "false",
+        "wide": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/bottom_0_plain"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "up": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/bottom_0_window"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "up": "true",
+        "wide": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/bottom_0_plain"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "up": "true",
+        "wide": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/bottom_1_plain"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "up": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/bottom_1_window"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "up": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/bottom_2_plain"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "up": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/bottom_2_window"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "up": "true",
+        "wide": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/bottom_2_plain"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "up": "true",
+        "wide": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/bottom_0_plain",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "south": "false",
+        "up": "true",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/bottom_0_window",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "south": "false",
+        "up": "true",
+        "west": "false",
+        "wide": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/bottom_0_plain",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "south": "false",
+        "up": "true",
+        "west": "false",
+        "wide": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/bottom_1_plain",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "south": "false",
+        "up": "true",
+        "west": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/bottom_1_window",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "south": "false",
+        "up": "true",
+        "west": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/bottom_2_plain",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "south": "false",
+        "up": "true",
+        "west": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/bottom_2_window",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "south": "false",
+        "up": "true",
+        "west": "true",
+        "wide": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/north/bottom_2_plain",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "south": "false",
+        "up": "true",
+        "west": "true",
+        "wide": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/bottom_0_plain",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "north": "false",
+        "south": "true",
+        "up": "true",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/bottom_0_window",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "north": "false",
+        "south": "true",
+        "up": "true",
+        "west": "false",
+        "wide": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/bottom_0_plain",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "north": "false",
+        "south": "true",
+        "up": "true",
+        "west": "false",
+        "wide": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/bottom_1_plain",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "north": "true",
+        "south": "true",
+        "up": "true",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/bottom_1_window",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "north": "true",
+        "south": "true",
+        "up": "true",
+        "west": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/bottom_2_plain",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "north": "true",
+        "south": "false",
+        "up": "true",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/bottom_2_window",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "north": "true",
+        "south": "false",
+        "up": "true",
+        "west": "false",
+        "wide": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/wall/east/bottom_2_plain",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "north": "true",
+        "south": "false",
+        "up": "true",
+        "west": "false",
+        "wide": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/cap/up_00"
+      },
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "west": "false",
+        "wide": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/cap/up_00_small"
+      },
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "west": "false",
+        "wide": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/cap/up_01"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "up": "false",
         "west": "false"
       }
     },
     {
       "apply": {
-        "model": "atmos:block/tank/east_north"
+        "model": "atmos:block/pressurized_tank/cap/up_02"
       },
       "when": {
-        "east": "false",
-        "north": "false"
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "wide": "true"
       }
     },
     {
       "apply": {
-        "model": "atmos:block/tank/east_south"
+        "model": "atmos:block/pressurized_tank/cap/up_02_small"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "wide": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/cap/up_10"
+      },
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/cap/up_11"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "up": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/cap/up_12"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/cap/up_20"
       },
       "when": {
         "east": "false",
-        "south": "false"
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "west": "true",
+        "wide": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/cap/up_20_small"
+      },
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "west": "true",
+        "wide": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/cap/up_21"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "up": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/cap/up_22"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "west": "true",
+        "wide": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/cap/up_22_small"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "west": "true",
+        "wide": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/cap/down_00"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "west": "false",
+        "wide": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/cap/down_00_small"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "west": "false",
+        "wide": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/cap/down_01"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/cap/down_02"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "west": "false",
+        "wide": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/cap/down_02_small"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "west": "false",
+        "wide": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/cap/down_10"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/cap/down_11"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/cap/down_12"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/cap/down_20"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "west": "true",
+        "wide": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/cap/down_20_small"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "west": "true",
+        "wide": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/cap/down_21"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/cap/down_22"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "west": "true",
+        "wide": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "atmos:block/pressurized_tank/cap/down_22_small"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "west": "true",
+        "wide": "false"
       }
     }
   ]

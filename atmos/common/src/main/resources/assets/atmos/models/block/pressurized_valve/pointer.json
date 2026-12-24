@@ -1,0 +1,57 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "0": "atmos:block/pressurized_valve",
+    "particle": "atmos:block/particle/pressurized_valve"
+  },
+  "elements": [
+    {
+      "from": [
+        7.5,
+        14.01,
+        4.5
+      ],
+      "to": [
+        8.5,
+        14.11,
+        11.5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            1.0,
+            3.75,
+            2.75,
+            4.0
+          ],
+          "texture": "#0",
+          "rotation": 270
+        }
+      }
+    },
+    {
+      "from": [
+        7.5,
+        1.89,
+        4.5
+      ],
+      "to": [
+        8.5,
+        1.99,
+        11.5
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            1.0,
+            3.75,
+            2.75,
+            4.0
+          ],
+          "texture": "#0",
+          "rotation": 270
+        }
+      }
+    }
+  ]
+}

@@ -11,29 +11,45 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class PressurizedValveBlockEntity extends KineticBlockEntity {
     private float opening;
+    private float previousOpening;
 
     public PressurizedValveBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
-        opening = state.getValue(PressurizedValveBlock.OPEN) ? 1 : 0;
+        previousOpening = opening = state.getValue(PressurizedValveBlock.OPEN) ? 1 : 0;
     }
 
     @Override
     public void tick() {
         super.tick();
+
         float speed = getSpeed();
-        if (level.isClientSide || speed == 0)
+        previousOpening = opening;
+        if (speed == 0)
             return;
 
-        float previous = opening;
         opening = Mth.clamp(opening + speed / 320f, 0, 1);
+        if (level.isClientSide)
+            return;
+
         BlockState state = getBlockState();
 
         boolean open = state.getValue(PressurizedValveBlock.OPEN);
-        if (opening != previous)
+        if (opening != previousOpening)
             setChanged();
 
         if (opening == 1 && !open || opening == 0 && open)
             level.setBlock(worldPosition, state.setValue(PressurizedValveBlock.OPEN, !open), Block.UPDATE_ALL);
+    }
+
+    @Override
+    public void onSpeedChanged(float previousSpeed) {
+        super.onSpeedChanged(previousSpeed);
+        if (level != null && !level.isClientSide)
+            sendData();
+    }
+
+    public float getOpening(float partialTicks) {
+        return Mth.lerp(partialTicks, previousOpening, opening);
     }
 
     @Override
@@ -48,6 +64,6 @@ public class PressurizedValveBlockEntity extends KineticBlockEntity {
         super.read(tag, registries, clientPacket);
 
         if (tag.contains("Opening"))
-            opening = Mth.clamp(tag.getFloat("Opening"), 0, 1);
+            previousOpening = opening = Mth.clamp(tag.getFloat("Opening"), 0, 1);
     }
 }

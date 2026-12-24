@@ -1,0 +1,42 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "0": "atmos:block/pressurized_tank",
+    "1": "atmos:block/pressurized_tank_top_connected",
+    "particle": "atmos:block/particle/pressurized_tank"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        4,
+        16
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            1.0,
+            3.0,
+            3.0,
+            4.0
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            8.0,
+            4.0,
+            4.0
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

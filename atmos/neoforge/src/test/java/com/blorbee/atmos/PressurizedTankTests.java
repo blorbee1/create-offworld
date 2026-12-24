@@ -247,6 +247,27 @@ public final class PressurizedTankTests {
     }
 
     @GameTest(template = TEMPLATE)
+    public static void tankWindows(GameTestHelper helper) {
+        PressurizedTankBlock block = AtmosBlocks.PRESSURIZED_TANK.get();
+        PressurizedTankBlockEntity base = place(helper, block);
+        helper.setBlock(POS.above(), block);
+        helper.runAfterDelay(4, () -> {
+            Player player = helper.makeMockPlayer(GameType.CREATIVE);
+            player.setItemInHand(InteractionHand.MAIN_HAND, AllItems.WRENCH.asStack());
+            BlockPos pos = base.getBlockPos().above();
+            BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(pos), Direction.NORTH, pos, false);
+            UseOnContext context = new UseOnContext(player, InteractionHand.MAIN_HAND, hit);
+            player.getMainHandItem().useOn(context);
+            helper.assertTrue(!base.getBlockState().getValue(PressurizedTankBlock.WINDOW), "Controller window stayed open");
+            helper.assertTrue(!helper.getBlockState(POS.above()).getValue(PressurizedTankBlock.WINDOW), "Upper window stayed open");
+            player.getMainHandItem().useOn(context);
+            helper.assertTrue(base.getBlockState().getValue(PressurizedTankBlock.WINDOW), "Controller window did not reopen");
+            helper.assertTrue(helper.getBlockState(POS.above()).getValue(PressurizedTankBlock.WINDOW), "Upper window did not reopen");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = TEMPLATE)
     public static void horizontalVessel(GameTestHelper helper) {
         BlockState state = AtmosBlocks.PRESSURIZED_VESSEL.getDefaultState().setValue(PressurizedVesselBlock.AXIS, Direction.Axis.X);
         helper.setBlock(POS, state);
@@ -328,6 +349,7 @@ public final class PressurizedTankTests {
             helper.runAfterDelay(4, () -> {
                 helper.assertTrue(base.getGasHandler().getTankCapacity(0) == 18 * FluidTankBlockEntity.getCapacityMultiplier(),
                     "3x3 layer did not form");
+                helper.assertTrue(base.getBlockState().getValue(PressurizedTankBlock.WIDE), "Missing three-wide frame");
                 expand(helper, block, base.getBlockPos().above(), Direction.UP, 2, 0);
                 int placed = 0;
                 for (BlockPos pos : BlockPos.betweenClosed(POS.above(2), POS.offset(2, 2, 2))) {

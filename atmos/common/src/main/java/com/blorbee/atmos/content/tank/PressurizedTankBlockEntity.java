@@ -74,6 +74,10 @@ public class PressurizedTankBlockEntity extends SyncedBlockEntity implements IHa
     }
 
     void updateFrame() {
+        updateFrame(getBlockState().getValue(PressurizedTankBlock.WINDOW));
+    }
+
+    private void updateFrame(boolean visible) {
         BlockState state = getBlockState();
         BlockPos min = getController();
         BlockPos max = end();
@@ -84,12 +88,18 @@ public class PressurizedTankBlockEntity extends SyncedBlockEntity implements IHa
             state = state.setValue(PipeBlock.PROPERTY_BY_DIRECTION.get(direction), joined);
         }
 
+        Direction.Axis widthAxis = PressurizedTankBlock.axis(state) == Direction.Axis.X
+            ? Direction.Axis.Z : Direction.Axis.X;
+        state = state.setValue(PressurizedTankBlock.WIDE, max.get(widthAxis) - min.get(widthAxis) == 2)
+            .setValue(PressurizedTankBlock.WINDOW, visible);
+
         if (state != getBlockState())
             level.setBlock(worldPosition, state, Block.UPDATE_CLIENTS);
     }
 
     void connect(List<PressurizedTankBlockEntity> parts, GasStack gas) {
         int capacity = Math.multiplyExact(parts.size(), FluidTankBlockEntity.getCapacityMultiplier());
+        boolean visible = parts.stream().allMatch(part -> part.getBlockState().getValue(PressurizedTankBlock.WINDOW));
         GasTank shared = new GasTank(capacity, StoredGas::canStore, parts.getFirst()::contentsChanged);
         shared.load(gas);
 
@@ -100,8 +110,9 @@ public class PressurizedTankBlockEntity extends SyncedBlockEntity implements IHa
             part.storage = shared;
             part.handler = shared;
 
+            // single parts refresh on their tick outside chunk unloading
             if (parts.size() > 1)
-                part.updateFrame();
+                part.updateFrame(visible);
 
             part.invalidateCapabilities();
             part.updateColor(gas);

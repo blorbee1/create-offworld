@@ -1,0 +1,94 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "0": "atmos:block/pressurized_tank_panels",
+    "1": "atmos:block/pressurized_tank",
+    "particle": "atmos:block/particle/pressurized_tank"
+  },
+  "elements": [
+    {
+      "from": [
+        15,
+        0,
+        1
+      ],
+      "to": [
+        16,
+        16,
+        13
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            12.0,
+            0.0,
+            12.25,
+            4.0
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            8.75,
+            8.0,
+            11.75,
+            12.0
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            11.75,
+            8.0,
+            8.75,
+            12.0
+          ],
+          "texture": "#0",
+          "neoforge_data": {
+            "ambient_occlusion": false
+          }
+        }
+      }
+    },
+    {
+      "from": [
+        14.75,
+        0,
+        13
+      ],
+      "to": [
+        15,
+        16,
+        16
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            8.0,
+            8.0,
+            8.75,
+            12.0
+          ],
+          "texture": "#0",
+          "neoforge_data": {
+            "ambient_occlusion": false
+          }
+        },
+        "west": {
+          "uv": [
+            8.75,
+            8.0,
+            8.0,
+            12.0
+          ],
+          "texture": "#0",
+          "neoforge_data": {
+            "ambient_occlusion": false
+          }
+        }
+      },
+      "shade": false
+    }
+  ],
+  "render_type": "minecraft:cutout"
+}

@@ -1,7 +1,7 @@
 package com.blorbee.atmos.content.pipe;
 
+import com.blorbee.atmos.registry.AtmosPartialModels;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntityRenderer;
 import net.createmod.catnip.render.CachedBuffers;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -15,7 +15,7 @@ public class PressurizedPumpRenderer extends KineticBlockEntityRenderer<Pressuri
 
     @Override
     protected void renderSafe(PressurizedPumpBlockEntity pump, float partialTicks, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
-        renderRotatingBuffer(pump, CachedBuffers.partialFacing(AllPartialModels.MECHANICAL_PUMP_COG, pump.getBlockState()),
+        renderRotatingBuffer(pump, CachedBuffers.partialFacing(AtmosPartialModels.PUMP_COG, pump.getBlockState()),
             pose, buffers.getBuffer(RenderType.solid()), light);
     }
 }

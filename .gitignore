@@ -28,6 +28,7 @@ output/
 pictures/
 reference/
 libs/
+*.bbmodel
 # Minecraft clients, servers and datagen caches
 runs/
 .cache/

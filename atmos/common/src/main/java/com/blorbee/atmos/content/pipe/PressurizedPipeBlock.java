@@ -1,6 +1,5 @@
 package com.blorbee.atmos.content.pipe;
 
-import com.blorbee.atmos.Atmos;
 import com.blorbee.atmos.api.AtmosCapabilities;
 import com.blorbee.atmos.registry.AtmosBlocks;
 import com.blorbee.atmos.content.tank.PressurizedTankBlock;
@@ -8,7 +7,6 @@ import com.mojang.serialization.MapCodec;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
@@ -68,7 +66,7 @@ public class PressurizedPipeBlock extends PipeBlock implements SimpleWaterlogged
             || level instanceof Level world && world.getCapability(AtmosCapabilities.GAS_HANDLER_BLOCK, pos, side.getOpposite()) != null;
     }
 
-    boolean isOpenAt(BlockState state, Direction side) {
+    public boolean isOpenAt(BlockState state, Direction side) {
         return state.getValue(PROPERTY_BY_DIRECTION.get(side));
     }
 

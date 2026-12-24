@@ -1,5 +1,6 @@
 package com.blorbee.atmos.registry;
 
+import com.blorbee.atmos.Atmos;
 import com.blorbee.atmos.content.pipe.EncasedPressurizedPipeBlock;
 import com.blorbee.atmos.content.pipe.GlassPressurizedPipeBlock;
 import com.blorbee.atmos.content.pipe.PressurizedPipeBlock;
@@ -25,6 +26,8 @@ public final class AtmosBlocks {
         .properties(p -> p.noOcclusion())
         .blockstate(AtmosBlockStates::tank)
         .item(PressurizedTankItem::new)
+        .model((ctx, provider) ->
+            provider.withExistingParent(ctx.getName(), Atmos.id("block/pressurized_tank/block_single_window")))
         .build()
         .register();
 
@@ -48,6 +51,8 @@ public final class AtmosBlocks {
         .tag(BlockTags.MINEABLE_WITH_PICKAXE)
         .blockstate(AtmosBlockStates::vessel)
         .item(PressurizedTankItem::new)
+        .model((ctx, provider) ->
+            provider.blockItem(ctx::getEntry, "/item"))
         .build()
         .register();
 
@@ -57,7 +62,10 @@ public final class AtmosBlocks {
         .properties(p -> p.noOcclusion())
         .tag(BlockTags.MINEABLE_WITH_PICKAXE)
         .blockstate(AtmosBlockStates::pipe)
-        .simpleItem()
+        .item()
+        .model((ctx, provider) ->
+            provider.blockItem(ctx::getEntry, "/item"))
+        .build()
         .register();
 
     public static final BlockEntry<PressurizedPumpBlock> PRESSURIZED_PUMP = getRegistrate()
@@ -65,9 +73,13 @@ public final class AtmosBlocks {
         .initialProperties(() -> Blocks.IRON_BLOCK)
         .properties(p -> p.noOcclusion())
         .tag(BlockTags.MINEABLE_WITH_PICKAXE)
-        .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> 4.0))
+        .onRegister(block ->
+            BlockStressValues.IMPACTS.register(block, () -> 4.0))
         .blockstate(AtmosBlockStates::pump)
-        .simpleItem()
+        .item()
+        .model((ctx, provider) ->
+            provider.blockItem(ctx::getEntry, "/item"))
+        .build()
         .register();
 
     public static final BlockEntry<GlassPressurizedPipeBlock> GLASS_PRESSURIZED_PIPE = getRegistrate()
@@ -76,7 +88,8 @@ public final class AtmosBlocks {
         .properties(p -> p.noOcclusion())
         .tag(BlockTags.MINEABLE_WITH_PICKAXE)
         .blockstate(AtmosBlockStates::glassPipe)
-        .loot((provider, block) -> provider.dropOther(block, PRESSURIZED_PIPE.get()))
+        .loot((provider, block) ->
+            provider.dropOther(block, PRESSURIZED_PIPE.get()))
         .register();
 
     public static final BlockEntry<EncasedPressurizedPipeBlock> ENCASED_PRESSURIZED_PIPE = getRegistrate()
@@ -84,7 +97,8 @@ public final class AtmosBlocks {
         .initialProperties(() -> Blocks.IRON_BLOCK)
         .tag(BlockTags.MINEABLE_WITH_PICKAXE)
         .blockstate(AtmosBlockStates::encasedPipe)
-        .loot((provider, block) -> provider.dropOther(block, PRESSURIZED_PIPE.get()))
+        .loot((provider, block) ->
+            provider.dropOther(block, PRESSURIZED_PIPE.get()))
         .register();
 
     public static final BlockEntry<PressurizedValveBlock> PRESSURIZED_VALVE = getRegistrate()
@@ -92,9 +106,11 @@ public final class AtmosBlocks {
         .initialProperties(() -> Blocks.IRON_BLOCK)
         .properties(p -> p.noOcclusion())
         .tag(BlockTags.MINEABLE_WITH_PICKAXE)
-        .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> 1.0))
         .blockstate(AtmosBlockStates::valve)
-        .simpleItem()
+        .item()
+        .model((ctx, provider) ->
+            provider.blockItem(ctx::getEntry, "/item"))
+        .build()
         .register();
 
     public static void register() {}
