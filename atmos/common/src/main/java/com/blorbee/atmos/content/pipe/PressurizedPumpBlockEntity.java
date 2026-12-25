@@ -28,7 +28,13 @@ import static com.blorbee.atmos.api.storage.IGasHandler.Action.SIMULATE;
 public class PressurizedPumpBlockEntity extends KineticBlockEntity {
     private record Outlet(BlockPos pos, Direction side, List<GasPipeRoute.Step> prefix, float rpm) {}
     private record Intake(IGasHandler handler, ResourceLocation gas, List<GasPipeRoute.Step> prefix) {}
-    private record Route(List<GasPipeRoute.Step> steps, IGasHandler source, IGasHandler target, ResourceLocation gas, float progress, float rpm) {}
+
+    private record Route(List<GasPipeRoute.Step> steps, IGasHandler source, IGasHandler target, boolean openEnd, ResourceLocation gas, float progress, float rpm) {
+        float speed() {
+            return flowSpeed(rpm);
+        }
+    }
+
     private record FlowPath(ResourceLocation gas, List<GasPipeRoute.Step> steps) {}
     private record Supply(IGasHandler source, Map<IGasHandler, Route> targets) {}
 
@@ -89,7 +95,7 @@ public class PressurizedPumpBlockEntity extends KineticBlockEntity {
 
         for (Intake intake : intakes) {
             if (!intake.gas.equals(gas))
-                addRoute(intake, intake.prefix.subList(0, intake.prefix.size() - 1), null, rpm, arrivals);
+                addRoute(intake, intake.prefix.subList(0, intake.prefix.size() - 1), null, false, rpm, arrivals);
         }
 
         Queue<Outlet> outlets = new ArrayDeque<>();
@@ -109,11 +115,12 @@ public class PressurizedPumpBlockEntity extends KineticBlockEntity {
                         outlets.add(new Outlet(route.endpoint(), relayFront, path, Math.min(outlet.rpm, Math.abs(relay.getSpeed()))));
                     }
                 } else {
-                    addRoute(path, route.handler(level), outlet.rpm, arrivals);
+                    boolean openEnd = route.endpoint() != null && level.getBlockState(route.endpoint()).isAir();
+                    addRoute(path, route.handler(level), openEnd, outlet.rpm, arrivals);
                 }
             }
 
-            addRoute(outlet.prefix, null, outlet.rpm, arrivals);
+            addRoute(outlet.prefix, null, false, outlet.rpm, arrivals);
         }
 
         return true;
@@ -149,18 +156,18 @@ public class PressurizedPumpBlockEntity extends KineticBlockEntity {
         return supplied;
     }
 
-    private void addRoute(List<GasPipeRoute.Step> downstream, IGasHandler target, float rpm, Map<BlockPos, Set<ResourceLocation>> arrivals) {
+    private void addRoute(List<GasPipeRoute.Step> downstream, IGasHandler target, boolean openEnd, float rpm, Map<BlockPos, Set<ResourceLocation>> arrivals) {
         for (Intake intake : intakes) {
             if (!intake.gas.equals(gas))
                 continue;
 
             List<GasPipeRoute.Step> path = new ArrayList<>(intake.prefix);
             path.addAll(downstream);
-            addRoute(intake, path, target, rpm, arrivals);
+            addRoute(intake, path, target, openEnd, rpm, arrivals);
         }
     }
 
-    private void addRoute(Intake intake, List<GasPipeRoute.Step> path, IGasHandler target, float rpm, Map<BlockPos, Set<ResourceLocation>> arrivals) {
+    private void addRoute(Intake intake, List<GasPipeRoute.Step> path, IGasHandler target, boolean openEnd, float rpm, Map<BlockPos, Set<ResourceLocation>> arrivals) {
         float previous = 0;
         for (int i = path.size(); i > 0; i--) {
             Float shared = progress.get(new FlowPath(intake.gas, path.subList(0, i)));
@@ -170,15 +177,19 @@ public class PressurizedPumpBlockEntity extends KineticBlockEntity {
             }
         }
 
-        float advanced = Math.min(path.size(), previous + Math.min(1, 1 / 16f + rpm / 128f));
-        routes.add(new Route(path, intake.handler, target, intake.gas, advanced, rpm));
+        float advanced = Math.min(path.size(), previous + flowSpeed(rpm));
+        routes.add(new Route(path, intake.handler, target, openEnd, intake.gas, advanced, rpm));
         for (int i = 0; i < Math.ceil(advanced); i++) {
             GasPipeRoute.Step step = path.get(i);
             arrivals.computeIfAbsent(step.pos(), ignored -> new HashSet<>()).add(intake.gas);
         }
     }
 
-    void finishFlow(Map<BlockPos, ResourceLocation> winners, Set<BlockPos> disputed, Map<BlockPos, Set<ResourceLocation>> contacts,
+    private static float flowSpeed(float rpm) {
+        return Math.min(1, 1 / 16f + rpm / 128f);
+    }
+
+    void finishFlow(Map<BlockPos, ResourceLocation> winners, Set<BlockPos> disputed, Map<BlockPos, Set<GasPipeFlows.Contact>> contacts,
                     Map<BlockPos, ResourceLocation> reached, Map<BlockPos, GasPipeFlows.Flow> moving) {
         progress.clear();
         Map<IGasHandler, Map<IGasHandler, Route>> targetsBySource = new IdentityHashMap<>();
@@ -192,8 +203,10 @@ public class PressurizedPumpBlockEntity extends KineticBlockEntity {
             float advanced = route.progress;
             for (int i = 0; i < Math.ceil(advanced); i++) {
                 GasPipeRoute.Step step = route.steps.get(i);
-                if (disputed.contains(step.pos()))
-                    contacts.computeIfAbsent(step.pos(), ignored -> new HashSet<>()).add(route.gas);
+                if (disputed.contains(step.pos())) {
+                    BlockPos next = i + 1 < advanced ? route.steps.get(i + 1).pos() : null;
+                    contacts.computeIfAbsent(step.pos(), ignored -> new HashSet<>()).add(new GasPipeFlows.Contact(route.gas, next));
+                }
 
                 if (!route.gas.equals(winners.get(step.pos()))) {
                     advanced = i;
@@ -204,7 +217,14 @@ public class PressurizedPumpBlockEntity extends KineticBlockEntity {
                 progress.merge(new FlowPath(route.gas, route.steps.subList(0, i + 1)), Math.min(i + 1, advanced), Math::max);
             }
 
-            if (advanced == route.steps.size() && route.target != null && !sourceHandlers.contains(route.target)) {
+            if (sourceHandlers.contains(route.target))
+                continue;
+
+            boolean approaching = advanced < route.steps.size() || !route.gas.equals(gas) || route.openEnd;
+            if (approaching || route.target != null && canDeliver(route))
+                showFront(route, advanced, moving);
+
+            if (route.target != null && advanced == route.steps.size()) {
                 targetsBySource.computeIfAbsent(route.source, ignored -> new IdentityHashMap<>())
                     .merge(route.target, route, (first, second) -> first.rpm >= second.rpm ? first : second);
             }
@@ -220,10 +240,27 @@ public class PressurizedPumpBlockEntity extends KineticBlockEntity {
         if (supplies.isEmpty())
             credit = 0;
         else
-            transfer(supplies, moving);
+            transfer(supplies);
 
         routes.clear();
         intakes = List.of();
+    }
+
+    private static boolean canDeliver(Route route) {
+        GasStack sample = route.source.drain(1, SIMULATE);
+        return !sample.isEmpty() && sample.is(route.gas) && route.target.fill(sample, SIMULATE) > 0;
+    }
+
+    private void showFront(Route route, float advanced, Map<BlockPos, GasPipeFlows.Flow> moving) {
+        for (int i = 0; i < Math.ceil(advanced); i++) {
+            GasPipeRoute.Step step = route.steps.get(i);
+            if (!(level.getBlockState(step.pos()).getBlock() instanceof GlassPressurizedPipeBlock))
+                continue;
+
+            GasPipeFlows.Flow flow = new GasPipeFlows.Flow(route.gas, step.incoming().getOpposite(),
+                Math.min(1, advanced - i), route.speed(), i);
+            moving.merge(step.pos(), flow, (first, second) -> first.progress() >= second.progress() ? first : second);
+        }
     }
 
     private void resetFlow() {
@@ -236,7 +273,7 @@ public class PressurizedPumpBlockEntity extends KineticBlockEntity {
         relayCredit.clear();
     }
 
-    private void transfer(List<Supply> supplies, Map<BlockPos, GasPipeFlows.Flow> moving) {
+    private void transfer(List<Supply> supplies) {
         Set<IGasHandler> destinations = Collections.newSetFromMap(new IdentityHashMap<>());
         float routeSpeed = 0;
         for (Supply supply : supplies) {
@@ -275,7 +312,7 @@ public class PressurizedPumpBlockEntity extends KineticBlockEntity {
                 if (share == 0)
                     break;
 
-                int moved = transferFrom(supply, share, relayBudgets, moving);
+                int moved = transferFrom(supply, share, relayBudgets);
                 remaining -= moved;
                 if (moved == share)
                     available.add(supply);
@@ -308,7 +345,7 @@ public class PressurizedPumpBlockEntity extends KineticBlockEntity {
         return budgets;
     }
 
-    private int transferFrom(Supply supply, int budget, Map<BlockPos, Integer> relayBudgets, Map<BlockPos, GasPipeFlows.Flow> moving) {
+    private int transferFrom(Supply supply, int budget, Map<BlockPos, Integer> relayBudgets) {
         GasStack sample = supply.source.drain(budget, SIMULATE);
         if (sample.isEmpty() || !sample.is(gas))
             return 0;
@@ -323,13 +360,6 @@ public class PressurizedPumpBlockEntity extends KineticBlockEntity {
             outputs.add(new GasPipeTransfer.Output(target, fill, relays));
         });
 
-        GasPipeTransfer.Result result = GasPipeTransfer.distribute(supply.source, sample, outputs, relayBudgets);
-        for (IGasHandler target : result.supplied()) {
-            for (GasPipeRoute.Step step : supply.targets.get(target).steps) {
-                moving.put(step.pos(), new GasPipeFlows.Flow(gas, step.incoming()));
-            }
-        }
-
-        return result.transferred();
+        return GasPipeTransfer.distribute(supply.source, sample, outputs, relayBudgets);
     }
 }

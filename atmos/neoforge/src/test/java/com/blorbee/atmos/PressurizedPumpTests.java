@@ -5,6 +5,7 @@ import com.blorbee.atmos.api.storage.IGasHandler;
 import com.blorbee.atmos.content.pipe.EncasedPressurizedPipeBlock;
 import com.blorbee.atmos.content.pipe.GasPipeFlows;
 import com.blorbee.atmos.content.pipe.GlassPressurizedPipeBlock;
+import com.blorbee.atmos.content.pipe.GlassPressurizedPipeBlockEntity;
 import com.blorbee.atmos.content.pipe.PressurizedPipeBlock;
 import com.blorbee.atmos.content.pipe.PressurizedPumpBlock;
 import com.blorbee.atmos.content.pipe.PressurizedPumpBlockEntity;
@@ -433,6 +434,139 @@ public class PressurizedPumpTests {
         helper.assertTrue(target.getGasInTank(0).isEmpty() && first.getGasInTank(0).getAmount() == 1000
             && second.getGasInTank(0).getAmount() == 1000, "Intake rupture removed gas from storage");
         helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void glassFlowTravelsBeforeTransfer(GameTestHelper helper) {
+        Line line = line(helper);
+        BlockState glass = AtmosBlocks.GLASS_PRESSURIZED_PIPE.getDefaultState();
+        helper.setBlock(BASE.above(), glass);
+        helper.setBlock(BASE.above(3), glass);
+        GlassPressurizedPipeBlockEntity intake = (GlassPressurizedPipeBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(BASE.above()));
+        GlassPressurizedPipeBlockEntity outlet = (GlassPressurizedPipeBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(BASE.above(3)));
+        line.source.drain(996, EXECUTE);
+        line.pump.setSpeed(16);
+        tick(line.pump, 1);
+        helper.assertTrue(intake.leadingEdge(0) == 0 && intake.leadingEdge(1) > 0 && outlet.leadingEdge(1) == 0,
+            "Gas should enter just the first glass pipe on the first tick");
+
+        helper.runAfterDelay(12, () -> {
+            helper.assertTrue(intake.leadingEdge(1) == 1 && outlet.leadingEdge(1) > 0 && outlet.leadingEdge(1) < 1,
+                "The leading edge did not advance to the second window");
+            helper.assertTrue(line.target.getGasInTank(0).isEmpty(), "The destination filled before arrival");
+        });
+        helper.runAfterDelay(19, () -> {
+            helper.assertTrue(line.target.getGasInTank(0).getAmount() == 4, "Transfer changed the gas amount");
+            helper.assertTrue(intake.trailingEdge(1) > 0 && intake.trailingEdge(1) < 1 && outlet.trailingEdge(1) == 0,
+                "Gas should leave the intake before the outlet");
+        });
+        helper.runAfterDelay(35, () -> {
+            helper.assertTrue(outlet.trailingEdge(1) == 1, "The last gas never left the outlet");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void glassShowsCompetingIntakes(GameTestHelper helper) {
+        BlockPos junction = BASE.above(2);
+        BlockPos pumpPos = junction.above();
+        BlockState glass = AtmosBlocks.GLASS_PRESSURIZED_PIPE.getDefaultState();
+        helper.setBlock(BASE, AtmosBlocks.PRESSURIZED_TANK.get());
+        helper.setBlock(junction.east(2), AtmosBlocks.PRESSURIZED_TANK.get());
+        helper.setBlock(BASE.above(), glass);
+        helper.setBlock(junction.east(), glass.setValue(PipeBlock.UP, false).setValue(PipeBlock.DOWN, false)
+            .setValue(PipeBlock.EAST, true).setValue(PipeBlock.WEST, true));
+        helper.setBlock(pumpPos, AtmosBlocks.PRESSURIZED_PUMP.getDefaultState().setValue(PressurizedPumpBlock.FACING, Direction.UP));
+        helper.setBlock(junction, AtmosBlocks.PRESSURIZED_PIPE.getDefaultState().setValue(PipeBlock.EAST, true));
+
+        IGasHandler first = handler(helper, BASE);
+        IGasHandler second = handler(helper, junction.east(2));
+        first.fill(new GasStack(helper.getLevel().registryAccess().registryOrThrow(REGISTRY).getHolderOrThrow(AIR), 1000), EXECUTE);
+        second.fill(new GasStack(helper.getLevel().registryAccess().registryOrThrow(REGISTRY).getHolderOrThrow(OXYGEN), 1000), EXECUTE);
+        PressurizedPumpBlockEntity pump = (PressurizedPumpBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(pumpPos));
+        tick(pump, 1);
+        pump.setSpeed(16);
+        tick(pump, 1);
+
+        GlassPressurizedPipeBlockEntity vertical = (GlassPressurizedPipeBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(BASE.above()));
+        GlassPressurizedPipeBlockEntity horizontal = (GlassPressurizedPipeBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(junction.east()));
+        helper.assertTrue(vertical.leadingEdge(1) > 0 && horizontal.leadingEdge(1) > 0, "Both intake fronts should be visible before contact");
+        helper.assertTrue(vertical.getUpdateTag(helper.getLevel().registryAccess()).getInt("Color") == first.getGasInTank(0).getGasHolder().value().color()
+            && horizontal.getUpdateTag(helper.getLevel().registryAccess()).getInt("Color") == second.getGasInTank(0).getGasHolder().value().color(),
+            "The glass pipes should show their own source colors");
+        tick(pump, 4);
+        helper.assertTrue(helper.getBlockState(junction).is(AtmosBlocks.PRESSURIZED_PIPE.get()), "The fronts arrived too early");
+        tick(pump, 1);
+        helper.assertTrue(helper.getBlockState(junction).isAir(), "The fronts did not collide");
+        helper.assertTrue(first.getGasInTank(0).getAmount() == 1000 && second.getGasInTank(0).getAmount() == 1000, "The collision drained gas");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void glassShowsPoweredOpenEnd(GameTestHelper helper) {
+        Line line = line(helper);
+        helper.setBlock(BASE.above(4), Blocks.AIR);
+        helper.setBlock(BASE.above(3), AtmosBlocks.GLASS_PRESSURIZED_PIPE.getDefaultState());
+        GlassPressurizedPipeBlockEntity glass = (GlassPressurizedPipeBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(BASE.above(3)));
+        line.pump.setSpeed(16);
+        helper.runAfterDelay(40, () -> {
+            helper.assertTrue(glass.leadingEdge(1) == 1 && glass.trailingEdge(1) == 0, "Gas vanished at an open outlet");
+            helper.assertTrue(line.source.getGasInTank(0).getAmount() == 1000, "An open outlet drained storage");
+            line.pump.setSpeed(0);
+        });
+        helper.runAfterDelay(65, () -> {
+            helper.assertTrue(glass.trailingEdge(1) == 1, "The open line stayed visible after the pump stopped");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void glassFlowSurvivesRupture(GameTestHelper helper) {
+        checkRupture(helper, false);
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void unequalGlassBranchesRupture(GameTestHelper helper) {
+        checkRupture(helper, true);
+    }
+
+    private static void checkRupture(GameTestHelper helper, boolean longerIntake) {
+        BlockPos junction = BASE.east(3);
+        BlockState glass = AtmosBlocks.GLASS_PRESSURIZED_PIPE.getDefaultState().setValue(PipeBlock.UP, false)
+            .setValue(PipeBlock.DOWN, false).setValue(PipeBlock.EAST, true).setValue(PipeBlock.WEST, true);
+        BlockState tee = AtmosBlocks.PRESSURIZED_PIPE.getDefaultState().setValue(PipeBlock.DOWN, false)
+            .setValue(PipeBlock.EAST, true).setValue(PipeBlock.WEST, true);
+        helper.setBlock(junction.above(), AtmosBlocks.PRESSURIZED_TANK.get());
+        helper.setBlock(junction, tee);
+        for (Direction direction : new Direction[]{Direction.EAST, Direction.WEST}) {
+            boolean extraPipe = longerIntake && direction == Direction.WEST;
+            BlockPos source = junction.relative(direction, extraPipe ? 4 : 3);
+            helper.setBlock(source, AtmosBlocks.PRESSURIZED_TANK.get());
+            if (extraPipe)
+                helper.setBlock(junction.west(3), glass);
+            helper.setBlock(junction.relative(direction, 2), AtmosBlocks.PRESSURIZED_PUMP.getDefaultState()
+                .setValue(PressurizedPumpBlock.FACING, direction.getOpposite()));
+            helper.setBlock(junction.relative(direction), glass);
+            GasStack gas = new GasStack(helper.getLevel().registryAccess().registryOrThrow(REGISTRY)
+                .getHolderOrThrow(direction == Direction.EAST ? OXYGEN : AIR), 1000);
+            handler(helper, source).fill(gas, EXECUTE);
+        }
+        PressurizedPumpBlockEntity first = (PressurizedPumpBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(junction.west(2)));
+        PressurizedPumpBlockEntity second = (PressurizedPumpBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(junction.east(2)));
+        tickTogether(first, second);
+        first.setSpeed(16);
+        second.setSpeed(16);
+        helper.runAfterDelay(45, () -> {
+            helper.assertTrue(helper.getBlockState(junction).isAir(), "The junction did not rupture");
+            for (BlockPos pos : new BlockPos[]{junction.west(), junction.east()}) {
+                GlassPressurizedPipeBlockEntity pipe = (GlassPressurizedPipeBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(pos));
+                helper.assertTrue(pipe.leadingEdge(1) == 1 && pipe.trailingEdge(1) == 0, "The rupture cleared a powered branch");
+            }
+            helper.setBlock(junction, tee);
+            tickTogether(first, second);
+            helper.assertTrue(helper.getBlockState(junction).isAir(), "Reconnecting the two pressurized branches did not rupture the junction");
+            helper.succeed();
+        });
     }
 
     private static IGasHandler handler(GameTestHelper helper, BlockPos pos) {

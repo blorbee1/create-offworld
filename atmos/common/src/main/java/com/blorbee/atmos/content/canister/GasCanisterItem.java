@@ -5,6 +5,7 @@ import com.blorbee.atmos.api.storage.StoredGas;
 import com.blorbee.atmos.data.GasTooltip;
 import com.blorbee.atmos.registry.AtmosDataComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.FastColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -28,7 +29,13 @@ public class GasCanisterItem extends Item {
             return -1;
 
         GasStack gas = contents(stack);
-        return gas.isEmpty() ? 0xFF43505A : 0xFF000000 | gas.getGasHolder().value().color();
+        if (gas.isEmpty())
+            return 0xFF43505A;
+
+        float fill = (float) gas.getAmount() / CAPACITY;
+        int color = 0xFF000000 | gas.getGasHolder().value().color();
+
+        return FastColor.ARGB32.lerp(.55f + fill * .45f, 0xFF354451, color);
     }
 
     @Override
@@ -38,12 +45,14 @@ public class GasCanisterItem extends Item {
 
     @Override
     public int getBarWidth(ItemStack stack) {
-        return Math.round(13f * contents(stack).getAmount() / CAPACITY);
+        int amount = contents(stack).getAmount();
+        return amount == 0 ? 0 : Math.max(1, Math.round(13f * amount / CAPACITY));
     }
 
     @Override
     public int getBarColor(ItemStack stack) {
-        return color(stack, 1) & 0xFFFFFF;
+        GasStack gas = contents(stack);
+        return gas.isEmpty() ? 0x43505A : gas.getGasHolder().value().color();
     }
 
     @Override

@@ -1,6 +1,7 @@
 package com.blorbee.atmos.content.tank;
 
 import com.blorbee.atmos.Atmos;
+import com.blorbee.atmos.client.GasVolume;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.simibubi.create.foundation.blockEntity.renderer.SafeBlockEntityRenderer;
@@ -21,13 +22,14 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class PressurizedTankRenderer extends SafeBlockEntityRenderer<PressurizedTankBlockEntity> {
-    private static final RenderType GAS = RenderType.entityTranslucent(Atmos.id("textures/block/tank_gas.png"));
     private static final RenderType PLATE = RenderType.entitySolid(Atmos.id("textures/block/pressurized_tank_top_connected.png"));
     private static final ModelPart.Cube[] INNER_PLATE = innerPlate();
-    private static final Map<BlockState, ModelPart.Cube> VOLUMES = new HashMap<>();
+    private static final Map<BlockState, GasVolume> VOLUMES = new HashMap<>();
 
-    private static ModelPart.Cube volume(BlockState state) {
-        var sides = EnumSet.noneOf(Direction.class);
+    public PressurizedTankRenderer(BlockEntityRendererProvider.Context context) {}
+
+    private static GasVolume volume(BlockState state) {
+        EnumSet<Direction> sides = EnumSet.noneOf(Direction.class);
         float[] from = {0, 0, 0};
         float[] to = {16, 16, 16};
 
@@ -46,11 +48,8 @@ public class PressurizedTankRenderer extends SafeBlockEntityRenderer<Pressurized
                 to[index] = end ? 12 : 14.625f;
         }
 
-        return new ModelPart.Cube(0, 0, from[0], from[1], from[2], to[0] - from[0], to[1] - from[1], to[2] - from[2],
-            0, 0, 0, false, 64, 32, sides);
+        return new GasVolume(new AABB(from[0] / 16, from[1] / 16, from[2] / 16, to[0] / 16, to[1] / 16, to[2] / 16), sides);
     }
-
-    public PressurizedTankRenderer(BlockEntityRendererProvider.Context context) {}
 
     private static ModelPart.Cube[] innerPlate() {
         ModelPart.Cube[] tiles = new ModelPart.Cube[9];
@@ -138,8 +137,9 @@ public class PressurizedTankRenderer extends SafeBlockEntityRenderer<Pressurized
             pose.translate(-0.5, -0.5, -0.5);
 
             VertexConsumer buffer = buffers.getBuffer(PLATE);
-            for (ModelPart.Cube tile : INNER_PLATE)
+            for (ModelPart.Cube tile : INNER_PLATE) {
                 tile.compile(pose.last(), buffer, light, overlay, color);
+            }
 
             pose.popPose();
         }
@@ -152,7 +152,11 @@ public class PressurizedTankRenderer extends SafeBlockEntityRenderer<Pressurized
         if (color == 0 || !tank.getBlockState().getValue(PressurizedTankBlock.WINDOW))
             return;
 
+        float fill = tank.getFillFraction();
+        float density = .16f + .84f * fill;
+        float time = (tank.getLevel().getGameTime() % 100000) + partialTicks;
+        BlockPos local = tank.getBlockPos().subtract(tank.getController());
         VOLUMES.computeIfAbsent(tank.getBlockState(), PressurizedTankRenderer::volume)
-            .compile(pose.last(), buffers.getBuffer(GAS), light, overlay, color);
+            .render(pose.last(), buffers, local, time, color, density, null, light, overlay);
     }
 }

@@ -84,7 +84,7 @@ public final class AtmosBlocks {
 
     public static final BlockEntry<GlassPressurizedPipeBlock> GLASS_PRESSURIZED_PIPE = getRegistrate()
         .block("glass_pressurized_pipe", GlassPressurizedPipeBlock::new)
-        .initialProperties(() -> Blocks.GLASS)
+        .initialProperties(() -> Blocks.IRON_BLOCK)
         .properties(p -> p.noOcclusion())
         .tag(BlockTags.MINEABLE_WITH_PICKAXE)
         .blockstate(AtmosBlockStates::glassPipe)

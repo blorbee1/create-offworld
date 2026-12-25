@@ -27,6 +27,7 @@ public class PressurizedTankBlockEntity extends SyncedBlockEntity implements IHa
     private GasTank storage = new GasTank(FluidTankBlockEntity.getCapacityMultiplier(), StoredGas::canStore, this::contentsChanged);
     private final boolean creative;
     private int gasColor;
+    private float gasFill;
     private IGasHandler handler;
     private List<PressurizedTankBlockEntity> members = List.of(this);
     private int index;
@@ -156,6 +157,7 @@ public class PressurizedTankBlockEntity extends SyncedBlockEntity implements IHa
     }
 
     private void updateColor(GasStack gas) {
+        gasFill = Math.min(1f, (float) gas.getAmount() / storage.getTankCapacity(0));
         gasColor = gas.isEmpty() ? 0 : 0xFF000000 | gas.getGasHolder().value().color();
     }
 
@@ -165,6 +167,10 @@ public class PressurizedTankBlockEntity extends SyncedBlockEntity implements IHa
 
         storage.load(gas.copyWithAmount(storage.getTankCapacity(0)));
         contentsChanged();
+    }
+
+    float getFillFraction() {
+        return gasFill;
     }
 
     public double getPressure() {

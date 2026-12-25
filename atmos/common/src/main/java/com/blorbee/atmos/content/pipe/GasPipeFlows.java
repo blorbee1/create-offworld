@@ -7,6 +7,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -18,7 +19,8 @@ import java.util.Set;
 import java.util.WeakHashMap;
 
 public class GasPipeFlows {
-    record Flow(ResourceLocation gas, Direction incoming) {}
+    record Flow(ResourceLocation gas, Direction direction, float progress, float speed, int distance) {}
+    record Contact(ResourceLocation gas, BlockPos next) {}
 
     private static final Map<ServerLevel, GasPipeFlows> LEVELS = new WeakHashMap<>();
     private final Map<BlockPos, PressurizedPumpBlockEntity> pumps = new LinkedHashMap<>();
@@ -56,19 +58,19 @@ public class GasPipeFlows {
             winners.put(pos, existing != null && contenders.contains(existing) ? existing : contenders.iterator().next());
         });
 
-        Map<BlockPos, Set<ResourceLocation>> contacts = new HashMap<>();
+        Map<BlockPos, Set<Contact>> contacts = new HashMap<>();
         Map<BlockPos, ResourceLocation> reached = new HashMap<>();
         Map<BlockPos, Flow> moving = new HashMap<>();
         for (PressurizedPumpBlockEntity pump : active) {
             pump.finishFlow(winners, disputed, contacts, reached, moving);
         }
 
-        contacts.forEach((pos, gases) -> {
-            if (gases.size() > 1 && level.getBlockState(pos).getBlock() instanceof PressurizedPipeBlock && level.destroyBlock(pos, true)) {
+        for (BlockPos pos : ruptures(level, contacts)) {
+            if (level.getBlockState(pos).getBlock() instanceof PressurizedPipeBlock && level.destroyBlock(pos, true)) {
                 level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, .8f, 1.2f);
                 level.sendParticles(ParticleTypes.CLOUD, pos.getX() + .5, pos.getY() + .5, pos.getZ() + .5, 8, .2, .2, .2, .04);
             }
-        });
+        }
 
         for (BlockPos pos : visible) {
             if (!moving.containsKey(pos))
@@ -80,8 +82,52 @@ public class GasPipeFlows {
         previous = reached;
     }
 
+    private static Set<BlockPos> ruptures(ServerLevel level, Map<BlockPos, Set<Contact>> contacts) {
+        Set<BlockPos> ruptures = new HashSet<>();
+        contacts.forEach((pos, fronts) -> {
+            if (fronts.stream().map(Contact::gas).distinct().count() > 1)
+                ruptures.add(pos);
+        });
+
+        for (Map.Entry<BlockPos, Set<Contact>> entry : contacts.entrySet()) {
+            BlockPos pos = entry.getKey();
+            for (Contact front : entry.getValue()) {
+                BlockPos next = front.next();
+                if (next == null || ruptures.contains(pos) || ruptures.contains(next))
+                    continue;
+
+                for (Contact other : contacts.getOrDefault(next, Set.of())) {
+                    if (!pos.equals(other.next()) || front.gas().equals(other.gas()))
+                        continue;
+
+                    int connections = connections(level, pos);
+                    int otherConnections = connections(level, next);
+                    ruptures.add(connections > otherConnections || connections == otherConnections && pos.compareTo(next) < 0 ? pos : next);
+
+                    break;
+                }
+            }
+        }
+
+        return ruptures;
+    }
+
+    private static int connections(ServerLevel level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        if (!(state.getBlock() instanceof PressurizedPipeBlock pipe))
+            return 0;
+
+        int count = 0;
+        for (Direction side : Direction.values()) {
+            if (pipe.isOpenAt(state, side))
+                count++;
+        }
+
+        return count;
+    }
+
     private static void updateGlass(ServerLevel level, BlockPos pos, Flow flow) {
         if (level.hasChunkAt(pos) && level.getBlockEntity(pos) instanceof GlassPressurizedPipeBlockEntity glass)
-            glass.setFlow(flow == null ? null : flow.gas, flow == null ? null : flow.incoming.getOpposite());
+            glass.setFlow(flow);
     }
 }

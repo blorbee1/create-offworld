@@ -27,7 +27,6 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
@@ -276,7 +275,7 @@ public final class PressurizedTankTests {
         int unit = FluidTankBlockEntity.getCapacityMultiplier();
         helper.runAfterDelay(4, () -> {
             helper.assertTrue(tank.getGasHandler().getTankCapacity(0) == unit * 2, "Horizontal vessel failed");
-            helper.setBlock(POS, state.rotate(Rotation.CLOCKWISE_90));
+            helper.setBlock(POS, state.setValue(PressurizedVesselBlock.AXIS, Direction.Axis.Z));
             helper.runAfterDelay(4, () -> {
                 helper.assertTrue(tank.getGasHandler().getTankCapacity(0) == unit, "Perpendicular vessels joined");
                 helper.succeed();

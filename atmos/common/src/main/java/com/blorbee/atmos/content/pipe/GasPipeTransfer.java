@@ -5,22 +5,17 @@ import com.blorbee.atmos.api.storage.IGasHandler;
 import net.minecraft.core.BlockPos;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
-import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 import static com.blorbee.atmos.api.storage.IGasHandler.Action.EXECUTE;
 
 class GasPipeTransfer {
     record Output(IGasHandler handler, int room, List<BlockPos> relays) {}
-    record Result(int transferred, Set<IGasHandler> supplied) {}
 
-    static Result distribute(IGasHandler source, GasStack sample, List<Output> outputs, Map<BlockPos, Integer> relayBudgets) {
-        Set<IGasHandler> supplied = Collections.newSetFromMap(new IdentityHashMap<>());
+    static int distribute(IGasHandler source, GasStack sample, List<Output> outputs, Map<BlockPos, Integer> relayBudgets) {
         int remaining = sample.getAmount();
 
         while (remaining > 0 && !outputs.isEmpty()) {
@@ -46,14 +41,12 @@ class GasPipeTransfer {
                 if (share > 0) {
                     GasStack moved = source.drain(sample.copyWithAmount(share), EXECUTE);
                     if (moved.isEmpty())
-                        return new Result(sample.getAmount() - remaining, supplied);
+                        return sample.getAmount() - remaining;
 
                     filled = output.handler.fill(moved, EXECUTE);
                     if (filled < moved.getAmount())
                         source.fill(moved.copyWithAmount(moved.getAmount() - filled), EXECUTE);
 
-                    if (filled > 0)
-                        supplied.add(output.handler);
 
                     remaining -= filled;
                     for (BlockPos relay : output.relays) {
@@ -71,7 +64,7 @@ class GasPipeTransfer {
             outputs = next;
         }
 
-        return new Result(sample.getAmount() - remaining, supplied);
+        return sample.getAmount() - remaining;
     }
 
     private static int ceilingShare(int amount, int count) {

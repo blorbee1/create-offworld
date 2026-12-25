@@ -2,6 +2,7 @@ package com.blorbee.atmos.client;
 
 import com.blorbee.atmos.Atmos;
 import com.blorbee.atmos.content.pipe.EncasedPressurizedPipeBlock;
+import com.blorbee.atmos.content.pipe.GlassPressurizedPipeBlock;
 import com.blorbee.atmos.content.pipe.PressurizedPipeBlock;
 import com.blorbee.atmos.content.pipe.PressurizedPumpBlock;
 import com.blorbee.atmos.content.pipe.PressurizedValveBlock;
@@ -34,6 +35,7 @@ public class PressurizedPipeModel extends BakedModelWrapper<BakedModel> {
     private static final ModelProperty<List<BakedModel>> ATTACHMENTS = new ModelProperty<>();
     private static final ModelResourceLocation CASING = location("casing");
     private static final ChunkRenderTypeSet SOLID = ChunkRenderTypeSet.of(RenderType.solid());
+    private static final ChunkRenderTypeSet GLASS = ChunkRenderTypeSet.of(RenderType.solid(), RenderType.translucent());
 
     private record Arm(BakedModel connection, BakedModel connector, BakedModel rim, BakedModel drain) {}
 
@@ -73,7 +75,7 @@ public class PressurizedPipeModel extends BakedModelWrapper<BakedModel> {
                 models.get(location("drain", direction))));
         }
 
-        for (Block block : List.of(AtmosBlocks.PRESSURIZED_PIPE.get(), AtmosBlocks.PRESSURIZED_PUMP.get(),
+        for (Block block : List.of(AtmosBlocks.PRESSURIZED_PIPE.get(), AtmosBlocks.GLASS_PRESSURIZED_PIPE.get(), AtmosBlocks.PRESSURIZED_PUMP.get(),
             AtmosBlocks.PRESSURIZED_VALVE.get())) {
             for (BlockState state : block.getStateDefinition().getPossibleStates()) {
                 models.computeIfPresent(BlockModelShaper.stateToModelLocation(state),
@@ -84,6 +86,8 @@ public class PressurizedPipeModel extends BakedModelWrapper<BakedModel> {
 
     @Override
     public ChunkRenderTypeSet getRenderTypes(BlockState state, RandomSource random, ModelData data) {
+        if (state.getBlock() instanceof GlassPressurizedPipeBlock)
+            return GLASS;
         return state.getBlock() instanceof PressurizedPipeBlock ? SOLID : super.getRenderTypes(state, random, data);
     }
 
@@ -94,38 +98,42 @@ public class PressurizedPipeModel extends BakedModelWrapper<BakedModel> {
     }
 
     private List<BakedModel> attachments(BlockState state, BlockAndTintGetter level, BlockPos pos) {
-        if (!(state.getBlock() instanceof PressurizedPipeBlock))
+        if (!(state.getBlock() instanceof PressurizedPipeBlock pipeBlock))
             return tankDrains(state, level, pos);
 
         List<BakedModel> parts = new ArrayList<>();
+        // The full-length glass window includes the pipe's end plates.
+        boolean glass = pipeBlock instanceof GlassPressurizedPipeBlock;
         int connections = 0;
         for (Direction side : Direction.values()) {
-            if (!state.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(side)))
+            if (!pipeBlock.isOpenAt(state, side))
                 continue;
 
             connections++;
             Arm arm = arms.get(side);
 
             if (level == null) {
-                parts.add(arm.connection());
+                if (!glass)
+                    parts.add(arm.connection());
                 continue;
             }
 
             BlockState neighbor = level.getBlockState(pos.relative(side));
             Block block = neighbor.getBlock();
-            if (block instanceof PressurizedPumpBlock || block instanceof PressurizedValveBlock) {
-                parts.add(arm.connector());
-            } else if (block instanceof PressurizedPipeBlock pipe) {
-                if (!(pipe instanceof EncasedPressurizedPipeBlock) && pipe.isOpenAt(neighbor, side.getOpposite())) {
+            // Only the regular pipe carries the lip at a glass joint.
+            if (block instanceof PressurizedPipeBlock pipe && !(pipe instanceof EncasedPressurizedPipeBlock)
+                && pipe.isOpenAt(neighbor, side.getOpposite()) && (glass || !(pipe instanceof GlassPressurizedPipeBlock))) {
+                if (!glass)
                     parts.add(arm.connection());
-                } else {
-                    parts.add(arm.connector());
-                    parts.add(arm.rim());
-                }
-            } else {
-                parts.add(arm.connector());
-                parts.add(neighbor.isAir() ? arm.rim() : arm.drain());
+                continue;
             }
+
+            if (!glass)
+                parts.add(arm.connector());
+            if (block instanceof PressurizedPumpBlock || block instanceof PressurizedValveBlock)
+                continue;
+
+            parts.add(neighbor.isAir() || block instanceof PressurizedPipeBlock ? arm.rim() : arm.drain());
         }
 
         if (connections >= 3) {
@@ -168,15 +176,21 @@ public class PressurizedPipeModel extends BakedModelWrapper<BakedModel> {
             return quads;
 
         List<BakedModel> parts = data.get(ATTACHMENTS);
-        boolean pipe = state.getBlock() instanceof PressurizedPipeBlock;
-        if (!pipe && (parts == null || parts.isEmpty()))
+        boolean glass = state.getBlock() instanceof GlassPressurizedPipeBlock;
+        boolean pipe = state.getBlock() instanceof PressurizedPipeBlock && !glass;
+        if (!pipe && !glass && (parts == null || parts.isEmpty()))
             return quads;
 
         if (parts == null)
             parts = attachments(state, null, null);
 
         List<BakedQuad> result = new ArrayList<>();
-        if (!pipe) {
+        if (glass) {
+            if (layer == RenderType.translucent())
+                return quads;
+            if (layer == null)
+                result.addAll(quads);
+        } else if (!pipe) {
             result.addAll(quads);
         } else if (!parts.contains(casing)) {
             for (BakedQuad quad : quads) {
@@ -185,8 +199,9 @@ public class PressurizedPipeModel extends BakedModelWrapper<BakedModel> {
             }
         }
 
-        for (BakedModel part : parts)
+        for (BakedModel part : parts) {
             result.addAll(part.getQuads(state, side, random, data, layer));
+        }
 
         return result;
     }
